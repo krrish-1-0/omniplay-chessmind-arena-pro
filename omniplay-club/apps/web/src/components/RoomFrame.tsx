@@ -242,7 +242,7 @@ export function RoomFrame({
   const isPhoneMode = deviceMode === 'phone';
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#09090B] text-zinc-100">
+    <div className="flex h-screen flex-col overflow-hidden bg-[#101216] text-[#eef0f4]">
       {/* Minimal Calm Top Bar */}
       <header className="glass-bar z-20 shrink-0">
         <div
@@ -277,7 +277,7 @@ export function RoomFrame({
             <button
               type="button"
               onClick={() => void copyText(roomCode.toUpperCase(), 'code')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-indigo-200 transition hover:border-indigo-400/60 hover:bg-indigo-500/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d99b43]/35 bg-[#d99b43]/10 px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-[#d99b43] transition hover:border-[#d99b43]/60 hover:bg-[#d99b43]/20"
               title="Click to copy room code"
             >
               <span>CLUB: {roomCode.toUpperCase()}</span>
@@ -320,7 +320,7 @@ export function RoomFrame({
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white/20 hover:bg-white/[0.09]"
               title="Add an AI Bot to this room"
             >
-              <Bot className="h-3.5 w-3.5 text-cyan-400" />
+              <Bot className="h-3.5 w-3.5 text-[#8b93a4]" />
               <span className="hidden lg:inline">Add AI Bot</span>
             </button>
 
@@ -340,7 +340,7 @@ export function RoomFrame({
                 playClick();
                 setSwitchModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-indigo-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-xs font-medium text-[#eef0f4] transition hover:border-[#d99b43]/40 hover:bg-[#d99b43]/15 hover:text-[#d99b43]"
               title="Switch the entire room to another game"
             >
               <Shuffle className="h-3.5 w-3.5" />
@@ -378,12 +378,12 @@ export function RoomFrame({
                 playClick();
                 setChatOpen((prev) => !prev);
               }}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`relative inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                 chatOpen
-                  ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-100'
+                  ? 'border-[#d99b43]/50 bg-[#d99b43]/15 text-[#eef0f4]'
                   : unreadCount > 0
-                    ? 'border-indigo-400/45 bg-indigo-500/10 text-indigo-100 hover:bg-indigo-500/20'
-                    : 'border-white/10 bg-white/[0.04] text-zinc-200 hover:border-white/20 hover:bg-white/[0.09]'
+                    ? 'border-[#d99b43]/45 bg-[#d99b43]/10 text-[#eef0f4] hover:bg-[#d99b43]/20'
+                    : 'border-white/[0.08] bg-white/[0.03] text-[#eef0f4] hover:border-white/[0.15] hover:bg-[#1d212b]'
               }`}
               aria-expanded={chatOpen}
               aria-label={
@@ -397,7 +397,7 @@ export function RoomFrame({
               {!chatOpen && unreadCount > 0 && (
                 <span
                   data-testid="unread-chat-badge"
-                  className="ml-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-500 px-1 text-[10px] font-bold leading-none text-white shadow-sm ring-2 ring-[#09090B]"
+                  className="ml-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#d99b43] px-1 text-[10px] font-bold leading-none text-[#101216] ring-2 ring-[#161920]"
                 >
                   {unreadCount > 99 ? '99+' : unreadCount}
                 </span>
@@ -436,8 +436,8 @@ export function RoomFrame({
                     key={p.sessionId}
                     className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-0.5 text-xs transition ${
                       isTurn
-                        ? 'border-indigo-400/60 bg-indigo-500/15 text-white shadow-sm'
-                        : 'border-white/[0.07] bg-white/[0.03] text-zinc-300'
+                        ? 'border-[#d99b43]/60 bg-[#d99b43]/15 text-[#eef0f4]'
+                        : 'border-white/[0.08] bg-white/[0.03] text-[#8b93a4]'
                     }`}
                   >
                     <span
@@ -483,7 +483,7 @@ export function RoomFrame({
 
         {chatOpen && (
           <aside
-            className={`flex shrink-0 flex-col border-l border-white/[0.08] bg-[#101014]/95 backdrop-blur-xl ${
+            className={`flex shrink-0 flex-col border-l border-white/[0.08] bg-[#161920] ${
               isPhoneMode
                 ? 'absolute inset-y-0 right-0 z-30 w-full max-w-xs'
                 : 'w-80 max-sm:absolute max-sm:inset-y-0 max-sm:right-0 max-sm:z-30 max-sm:w-full max-sm:max-w-xs'
@@ -574,12 +574,12 @@ export function RoomFrame({
                 maxLength={240}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Type a message..."
-                className="flex-1 rounded-xl border border-white/10 bg-[#09090B] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
+                className="flex-1 rounded-lg border border-white/[0.08] bg-[#101216] px-3 py-2 text-xs text-[#eef0f4] placeholder:text-[#5e6678] focus:border-[#d99b43]/60 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!chatInput.trim()}
-                className="rounded-xl bg-indigo-500 p-2 text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg bg-[#d99b43] p-2 text-[#101216] transition hover:bg-[#e3aa58] disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="Send message"
               >
                 <Send className="h-3.5 w-3.5" />
@@ -603,14 +603,14 @@ export function RoomFrame({
             }
           }}
         >
-          <div className="flex max-h-[84vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101014] shadow-2xl">
+          <div className="flex max-h-[84vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#161920] shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
               <div>
-                <h2 id="switch-game-title" className="text-base font-semibold text-white">
+                <h2 id="switch-game-title" className="text-base font-semibold text-[#eef0f4]">
                   Switch Room Game
                 </h2>
-                <p className="text-xs text-zinc-400">
-                  Everyone in <span className="font-mono text-indigo-300">{roomCode.toUpperCase()}</span> will move to the selected game.
+                <p className="text-xs text-[#8b93a4]">
+                  Everyone in <span className="font-mono text-[#d99b43]">{roomCode.toUpperCase()}</span> will move to the selected game.
                 </p>
               </div>
               <button

@@ -22,11 +22,28 @@
   --duration-dice: 300ms;
   --duration-turn: 2400ms;
 
-  /* Semantic tabletop accents */
-  --turn-ring-color: rgba(99, 102, 241, 0.55);
-  --turn-ring-glow: rgba(99, 102, 241, 0.18);
-  --timer-urgent-color: rgba(244, 63, 94, 0.45);
-  --winner-shimmer: rgba(251, 191, 36, 0.18);
+  /* Semantic tabletop accents (Lichess-inspired calm matte palette) */
+  --canvas: #101216;
+  --surface: #161920;
+  --surface-hover: #1d212b;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --ink: #eef0f4;
+  --ink-muted: #8b93a4;
+  --accent: #d99b43;
+  --turn-ring-color: rgba(217, 155, 67, 0.58);
+  --turn-ring-glow: rgba(217, 155, 67, 0.14);
+  --timer-urgent-color: rgba(209, 83, 83, 0.5);
+  --winner-shimmer: rgba(217, 155, 67, 0.14);
+}
+
+.light {
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --surface-hover: #eceff4;
+  --border-hairline: rgba(17, 24, 39, 0.09);
+  --ink: #111827;
+  --ink-muted: #5b6472;
+  --accent: #b87b22;
 }
 
 @layer base {
@@ -34,8 +51,8 @@
   body,
   #root {
     height: 100%;
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: var(--canvas);
+    color: var(--ink);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
       'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -44,7 +61,7 @@
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hairline);
   }
 
   /* Prevent layout jitter on countdown clocks, scores, and room codes */
@@ -60,9 +77,9 @@
 }
 
 @layer components {
-  /* Bento surface cards (preserved & enhanced with spring hover) */
+  /* Bento surface cards (calm matte slate with subtle hover elevation) */
   .bento-card {
-    @apply rounded-2xl border border-white/[0.07] bg-[#111115]/90 backdrop-blur-md shadow-bento;
+    @apply rounded-xl border border-white/[0.08] bg-[#161920] shadow-bento;
     transition:
       transform var(--duration-fast) var(--ease-spring-soft),
       border-color var(--duration-fast) var(--ease-in-out-smooth),
@@ -71,16 +88,17 @@
   }
 
   .bento-card:hover {
-    @apply border-white/[0.14] bg-[#15151B]/95 shadow-bento-hover;
+    @apply border-white/[0.15] bg-[#1d212b] shadow-bento-hover;
+    transform: translateY(-1px);
   }
 
   /* Refined frosted glass panel & top navigation bar */
   .glass-panel {
-    @apply rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur-xl shadow-bento;
+    @apply rounded-xl border border-white/[0.08] bg-[#161920]/95 backdrop-blur-xl shadow-bento;
   }
 
   .glass-bar {
-    @apply border-b border-white/[0.07] bg-[#09090B]/85 backdrop-blur-xl;
+    @apply border-b border-white/[0.08] bg-[#161920]/90 backdrop-blur-xl;
   }
 
   /* Tabular monospace utility for timers, scores & room codes */
@@ -148,8 +166,8 @@
   }
   50% {
     box-shadow:
-      0 0 0 2.5px rgba(129, 140, 248, 0.8),
-      0 0 22px 4px rgba(99, 102, 241, 0.28);
+      0 0 0 2px rgba(217, 155, 67, 0.72),
+      0 0 14px 2px rgba(217, 155, 67, 0.16);
   }
 }
 
@@ -340,8 +358,8 @@
   .animate-turn-glow {
     animation: none !important;
     box-shadow:
-      0 0 0 2px rgba(129, 140, 248, 0.8),
-      0 0 12px 1px var(--turn-ring-glow);
+      0 0 0 2px rgba(217, 155, 67, 0.78),
+      0 0 10px 1px var(--turn-ring-glow);
   }
 
   .animate-winner-shimmer {

@@ -177,20 +177,20 @@ export const ChatRoom: React.FC<ChatRoomProps> = ({
   return (
     <aside
       aria-label="Player Chat Room"
-      className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] sm:w-[380px] h-[520px] max-h-[calc(100vh-5.5rem)] flex flex-col rounded-2xl bg-slate-900/95 border border-slate-700/80 shadow-[0_24px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl overflow-hidden"
+      className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] sm:w-[380px] h-[520px] max-h-[calc(100vh-5.5rem)] flex flex-col rounded-xl bg-[#161920] border border-white/[0.1] shadow-2xl overflow-hidden"
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-950/75">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-[#101216]/70">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-[#d99b43]/15 border border-[#d99b43]/35 flex items-center justify-center text-[#d99b43] shrink-0">
             <MessageSquare className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h2 className="font-display text-sm font-bold text-white truncate">
+            <h2 className="font-display text-sm font-semibold text-[#eef0f4] truncate">
               Player Chat Room
             </h2>
-            <div className="flex items-center gap-1.5 text-[10px] text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="flex items-center gap-1.5 text-[10px] text-[#70c79c]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3d9970]" />
               <span>Saved &amp; Live Sync (2s)</span>
             </div>
           </div>

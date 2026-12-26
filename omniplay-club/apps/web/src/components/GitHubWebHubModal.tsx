@@ -79,21 +79,21 @@ export function GitHubWebHubModal({ isOpen, onClose }: GitHubWebHubModalProps) {
         }
       }}
     >
-      <div className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101014] shadow-2xl">
+      <div className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-[#161920] shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-5">
           <div>
-            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-indigo-400">
+            <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#d99b43]">
               <Globe className="h-3.5 w-3.5" />
               <span>Curated External Directory</span>
             </div>
             <h2
               id="github-web-hub-title"
-              className="mt-1 text-xl font-semibold tracking-tight text-zinc-100"
+              className="mt-1 text-xl font-semibold tracking-tight text-[#eef0f4]"
             >
               GitHub &amp; Web Multiplayer Hub
             </h2>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-[#8b93a4]">
               {EXTERNAL_MULTIPLAYER_GAMES.length} verified browser games &amp; open-source
               repositories you can launch instantly with friends.
             </p>
@@ -121,7 +121,7 @@ export function GitHubWebHubModal({ isOpen, onClose }: GitHubWebHubModalProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search Lichess, Codenames, Poker Now, GitHub repos..."
-                className="w-full rounded-xl border border-white/10 bg-[#09090B] py-2 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-lg border border-white/[0.08] bg-[#101216] py-2 pl-10 pr-4 text-sm text-[#eef0f4] placeholder:text-[#5e6678] focus:border-[#d99b43]/60 focus:outline-none"
               />
             </div>
 
@@ -158,10 +158,10 @@ export function GitHubWebHubModal({ isOpen, onClose }: GitHubWebHubModalProps) {
                     playClick();
                     setSelectedCategory(category);
                   }}
-                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-200'
-                      : 'border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-200'
+                      ? 'border-[#d99b43]/50 bg-[#d99b43] text-[#101216] font-semibold'
+                      : 'border-white/[0.08] bg-transparent text-[#8b93a4] hover:border-white/[0.15] hover:text-[#eef0f4]'
                   }`}
                 >
                   {category} <span className="ml-1 opacity-65">{count}</span>
@@ -233,7 +233,7 @@ export function GitHubWebHubModal({ isOpen, onClose }: GitHubWebHubModalProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => playClick()}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#d99b43] px-3 py-2 text-xs font-semibold text-[#101216] transition hover:bg-[#e3aa58]"
                     >
                       <span>Launch Site</span>
                       <ExternalLink className="h-3.5 w-3.5" />

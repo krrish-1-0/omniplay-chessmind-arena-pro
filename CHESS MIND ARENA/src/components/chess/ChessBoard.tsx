@@ -99,13 +99,13 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
 
   return (
     <div
-      className="relative w-full max-w-[min(86vw,560px)] aspect-square rounded-xl p-1.5 sm:p-2 shadow-[0_20px_60px_rgba(0,0,0,0.75)] select-none"
+      className="relative w-full max-w-[min(86vw,560px)] aspect-square rounded-lg p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.75)] select-none"
       style={{
-        background: `linear-gradient(145deg, ${palette.border}, #0f172a)`,
-        border: `1px solid rgba(255,255,255,0.12)`,
+        background: palette.border,
+        border: '1px solid rgba(255,255,255,0.12)',
       }}
     >
-      <div className="relative w-full h-full grid grid-cols-8 grid-rows-8 rounded-lg overflow-hidden ring-1 ring-black/50">
+      <div className="relative w-full h-full grid grid-cols-8 grid-rows-8 rounded-[4px] overflow-hidden ring-1 ring-black/40">
         {displayRows.map((r, visualRowIdx) =>
           displayCols.map((c, visualColIdx) => {
             const square = `${FILES[c]}${RANKS[r]}` as Square;
@@ -230,10 +230,10 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
             onClick={onCancelPromotion}
           >
             <div
-              className="bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-2xl text-center max-w-xs w-full"
+              className="bg-[#161920] border border-white/[0.12] rounded-xl p-4 shadow-2xl text-center max-w-xs w-full"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-3">
+              <p className="text-xs uppercase tracking-widest text-[#d99b43] font-semibold mb-3">
                 Promote Pawn
               </p>
               <div className="grid grid-cols-4 gap-2">
@@ -241,7 +241,7 @@ export const ChessBoard: React.FC<ChessBoardProps> = ({
                   <button
                     key={promo}
                     onClick={() => onSelectPromotion(promo)}
-                    className="aspect-square rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 p-2 transition-all hover:scale-105 cursor-pointer"
+                    className="aspect-square rounded-lg bg-[#1d212b] hover:bg-[#d99b43]/20 border border-white/[0.08] hover:border-[#d99b43] p-2 transition-all cursor-pointer"
                     title={
                       promo === 'q'
                         ? 'Queen'

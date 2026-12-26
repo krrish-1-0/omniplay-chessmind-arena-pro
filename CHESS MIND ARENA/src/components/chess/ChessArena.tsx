@@ -742,30 +742,30 @@ export const ChessArena: React.FC = () => {
 
     return (
       <div
-        className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-all ${
+        className={`flex items-center justify-between gap-3 px-3.5 py-2 rounded-lg border transition-colors ${
           isActive
-            ? 'bg-slate-900/95 border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.12)]'
-            : 'bg-slate-900/60 border-slate-800/80'
+            ? 'bg-[#161920] border-[#d99b43]/50'
+            : 'bg-[#161920]/70 border-white/[0.08]'
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className={`w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 ${
+            className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${
               isWhiteSide
-                ? 'bg-amber-50 text-slate-900 border-amber-200'
-                : 'bg-slate-800 text-slate-100 border-slate-600'
+                ? 'bg-[#eef0f4] text-[#101216] border-white/40'
+                : 'bg-[#1d212b] text-[#eef0f4] border-white/[0.12]'
             }`}
           >
-            {isAI ? <Bot className="w-4 h-4" /> : <Users className="w-4 h-4" />}
+            {isAI ? <Bot className="w-3.5 h-3.5" /> : <Users className="w-3.5 h-3.5" />}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-sm text-slate-100 truncate">{label}</span>
+              <span className="font-semibold text-xs sm:text-sm text-[#eef0f4] truncate">{label}</span>
               {isActive && (
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#d99b43] shrink-0" />
               )}
               {isAI && aiThinking && (
-                <span className="text-[11px] text-amber-400 font-medium animate-pulse">
+                <span className="text-[11px] text-[#d99b43] font-medium animate-pulse">
                   thinking...
                 </span>
               )}
@@ -777,7 +777,7 @@ export const ChessArena: React.FC = () => {
                 </div>
               ))}
               {advantage > 0 && (
-                <span className="text-[11px] font-mono-code font-bold text-amber-400 ml-1">
+                <span className="text-[11px] font-mono-code font-semibold text-[#d99b43] ml-1">
                   +{advantage}
                 </span>
               )}
@@ -787,12 +787,12 @@ export const ChessArena: React.FC = () => {
 
         {timeControl.baseSeconds > 0 && (
           <div
-            className={`px-3 py-1.5 rounded-lg font-mono-code text-base font-bold tracking-tight border shrink-0 ${
+            className={`px-2.5 py-1 rounded-md font-mono-code text-sm sm:text-base font-semibold tracking-tight border shrink-0 ${
               isActive
                 ? timeRemaining <= 15
-                  ? 'bg-rose-950/80 border-rose-500 text-rose-300'
-                  : 'bg-amber-500/15 border-amber-400/50 text-amber-200'
-                : 'bg-slate-950/70 border-slate-800 text-slate-400'
+                  ? 'bg-[#d15353] border-[#d15353] text-white'
+                  : 'bg-[#d99b43] border-[#d99b43] text-[#101216]'
+                : 'bg-[#101216] border-white/[0.08] text-[#8b93a4]'
             }`}
           >
             {formatClock(timeRemaining)}
@@ -805,16 +805,16 @@ export const ChessArena: React.FC = () => {
   return (
     <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
       {/* Top Mode & Settings Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-2.5 rounded-xl bg-[#161920] border border-white/[0.08]">
         <div className="flex flex-wrap items-center gap-2">
           {/* Play Mode Switch */}
-          <div className="inline-flex rounded-xl bg-slate-950/90 p-1 border border-slate-800">
+          <div className="inline-flex rounded-lg bg-[#101216] p-1 border border-white/[0.08]">
             <button
               onClick={() => startNewGame('ai', playerColor, timeControl)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 mode === 'ai'
-                  ? 'bg-amber-500 text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-100'
+                  ? 'bg-[#d99b43] text-[#101216]'
+                  : 'text-[#8b93a4] hover:text-[#eef0f4]'
               }`}
             >
               <Bot className="w-3.5 h-3.5" />
@@ -822,10 +822,10 @@ export const ChessArena: React.FC = () => {
             </button>
             <button
               onClick={() => startNewGame('2p', playerColor, timeControl)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 mode === '2p'
-                  ? 'bg-amber-500 text-slate-950 shadow'
-                  : 'text-slate-400 hover:text-slate-100'
+                  ? 'bg-[#d99b43] text-[#101216]'
+                  : 'text-[#8b93a4] hover:text-[#eef0f4]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -989,32 +989,32 @@ export const ChessArena: React.FC = () => {
         </div>
 
         {/* Right: Tactical Console */}
-        <div className="bg-slate-900/75 border border-slate-800/90 rounded-2xl p-4 sm:p-5 flex flex-col gap-4 backdrop-blur-md">
+        <div className="bg-[#161920] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-3.5">
           {/* Status Banner */}
           {gameResult ? (
-            <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-slate-900 border border-amber-500/50 text-center">
-              <div className="inline-flex items-center gap-1.5 text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">
+            <div className="p-4 rounded-lg bg-[#d99b43]/10 border border-[#d99b43]/40 text-center">
+              <div className="inline-flex items-center gap-1.5 text-[#d99b43] text-xs font-semibold uppercase tracking-widest mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 Game Complete
               </div>
-              <p className="font-display text-lg font-bold text-white">{gameResult.reason}</p>
+              <p className="font-display text-lg font-semibold text-[#eef0f4]">{gameResult.reason}</p>
               <button
                 onClick={() => startNewGame()}
-                className="mt-3 w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="mt-3 w-full py-2 rounded-lg bg-[#d99b43] hover:bg-[#e3aa58] text-[#101216] font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Play Rematch
               </button>
             </div>
           ) : (
-            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+            <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#101216] border border-white/[0.08]">
               <div className="flex items-center gap-2">
-                <Swords className="w-4 h-4 text-amber-400" />
-                <span className="text-sm font-semibold text-slate-200">
+                <Swords className="w-4 h-4 text-[#d99b43]" />
+                <span className="text-sm font-medium text-[#eef0f4]">
                   {liveChess.turn() === 'w' ? 'White to move' : 'Black to move'}
                 </span>
               </div>
               {liveChess.inCheck() && (
-                <span className="px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold uppercase">
+                <span className="px-2 py-0.5 rounded bg-[#d15353]/20 border border-[#d15353]/40 text-[#f19999] text-xs font-semibold uppercase">
                   Check!
                 </span>
               )}
@@ -1090,24 +1090,24 @@ export const ChessArena: React.FC = () => {
           </div>
 
           {/* Move History Table */}
-          <div className="flex flex-col rounded-xl bg-slate-950/80 border border-slate-800 overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800/80 bg-slate-900/50">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="flex flex-col rounded-lg bg-[#101216] border border-white/[0.08] overflow-hidden">
+            <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.08] bg-[#1a1e26]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8b93a4]">
                 Move Notation ({history.length} ply)
               </span>
               {isViewingHistory && (
                 <button
                   onClick={() => setViewIndex(null)}
-                  className="text-[11px] font-semibold text-amber-400 hover:text-amber-300 underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#d99b43] hover:underline cursor-pointer"
                 >
                   Back to Live
                 </button>
               )}
             </div>
 
-            <div className="h-56 overflow-y-auto p-2 font-mono-code text-xs">
+            <div className="h-56 overflow-y-auto p-1.5 font-mono-code text-xs">
               {movePairs.length === 0 ? (
-                <div className="h-full flex items-center justify-center text-slate-500 text-center px-4">
+                <div className="h-full flex items-center justify-center text-[#5e6678] text-center px-4">
                   Make your opening move on the board (drag & drop or click).
                 </div>
               ) : (
@@ -1115,9 +1115,9 @@ export const ChessArena: React.FC = () => {
                   {movePairs.map((pair) => (
                     <div
                       key={pair.moveNumber}
-                      className="grid grid-cols-[36px_1fr_1fr] items-center rounded-md hover:bg-slate-900/60 px-1 py-0.5"
+                      className="grid grid-cols-[36px_1fr_1fr] items-center rounded odd:bg-transparent even:bg-white/[0.02] px-1 py-0.5"
                     >
-                      <span className="text-slate-500">{pair.moveNumber}.</span>
+                      <span className="text-[#5e6678] tabular-nums">{pair.moveNumber}.</span>
                       {pair.white && (
                         <button
                           onClick={() =>
@@ -1128,8 +1128,8 @@ export const ChessArena: React.FC = () => {
                           className={`text-left px-2 py-1 rounded transition-colors cursor-pointer ${
                             (viewIndex === null && pair.white.idx === history.length - 1) ||
                             viewIndex === pair.white.idx
-                              ? 'bg-amber-500/25 text-amber-200 font-bold'
-                              : 'text-slate-200 hover:bg-slate-800'
+                              ? 'bg-[#d99b43]/15 text-[#d99b43] font-semibold'
+                              : 'text-[#eef0f4] hover:bg-[#1d212b]'
                           }`}
                         >
                           {pair.white.san}
@@ -1145,8 +1145,8 @@ export const ChessArena: React.FC = () => {
                           className={`text-left px-2 py-1 rounded transition-colors cursor-pointer ${
                             (viewIndex === null && pair.black.idx === history.length - 1) ||
                             viewIndex === pair.black.idx
-                              ? 'bg-amber-500/25 text-amber-200 font-bold'
-                              : 'text-slate-200 hover:bg-slate-800'
+                              ? 'bg-[#d99b43]/15 text-[#d99b43] font-semibold'
+                              : 'text-[#eef0f4] hover:bg-[#1d212b]'
                           }`}
                         >
                           {pair.black.san}

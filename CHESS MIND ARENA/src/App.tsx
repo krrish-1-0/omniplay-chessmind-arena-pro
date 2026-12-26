@@ -99,12 +99,12 @@ const QUICK_TABS: {
   activeClass: string;
   icon: React.FC<{ className?: string }>;
 }[] = [
-  { id: 'chess', label: 'Chess', activeClass: 'bg-amber-500 text-slate-950 shadow', icon: Crown },
-  { id: 'quarto', label: 'Quarto', activeClass: 'bg-amber-500 text-slate-950 shadow', icon: Brain },
-  { id: 'othello', label: 'Othello', activeClass: 'bg-emerald-500 text-slate-950 shadow', icon: Grid2X2 },
-  { id: 'mancala', label: 'Mancala', activeClass: 'bg-amber-500 text-slate-950 shadow', icon: Gem },
-  { id: 'gomoku', label: 'Gomoku', activeClass: 'bg-violet-500 text-white shadow', icon: CircleDot },
-  { id: 'hex', label: 'Hex', activeClass: 'bg-rose-500 text-white shadow', icon: Hexagon },
+  { id: 'chess', label: 'Chess', activeClass: 'bg-[#d99b43] text-[#101216]', icon: Crown },
+  { id: 'quarto', label: 'Quarto', activeClass: 'bg-[#d99b43] text-[#101216]', icon: Brain },
+  { id: 'othello', label: 'Othello', activeClass: 'bg-[#d99b43] text-[#101216]', icon: Grid2X2 },
+  { id: 'mancala', label: 'Mancala', activeClass: 'bg-[#d99b43] text-[#101216]', icon: Gem },
+  { id: 'gomoku', label: 'Gomoku', activeClass: 'bg-[#d99b43] text-[#101216]', icon: CircleDot },
+  { id: 'hex', label: 'Hex', activeClass: 'bg-[#d99b43] text-[#101216]', icon: Hexagon },
 ];
 
 const GAME_COMPONENTS: Record<GameId, React.ComponentType> = {
@@ -194,36 +194,27 @@ export const App: React.FC = () => {
   const isPinnedTab = QUICK_TABS.some((t) => t.id === activeGame);
 
   return (
-    <div className="min-h-screen bg-[#080b12] text-slate-100 relative overflow-x-hidden flex flex-col">
-      {/* Subtle Ambient Radial Glow */}
-      <div
-        className="pointer-events-none fixed inset-0 opacity-45"
-        style={{
-          background:
-            'radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.12), transparent 42%), radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.10), transparent 45%)',
-        }}
-      />
-
-      {/* Top Navigation Header */}
-      <header className="relative z-20 border-b border-slate-800/80 bg-[#080b12]/85 backdrop-blur-xl sticky top-0">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+    <div className="min-h-screen bg-[#101216] text-[#eef0f4] relative overflow-x-hidden flex flex-col">
+      {/* Top Navigation Header (Lichess-inspired calm matte chrome) */}
+      <header className="relative z-20 border-b border-white/[0.08] bg-[#161920]/90 backdrop-blur-md sticky top-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-14 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.35)] shrink-0">
-              <Crown className="w-5 h-5" />
+            <div className="w-8 h-8 rounded-lg bg-[#d99b43] flex items-center justify-center text-[#101216] shrink-0">
+              <Crown className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <h1 className="font-display text-sm sm:text-base font-extrabold tracking-wide text-white truncate">
-                GRANDMASTER <span className="text-amber-400">MIND ARENA</span>
+              <h1 className="font-display text-sm sm:text-[15px] font-semibold tracking-tight text-[#eef0f4] truncate">
+                ChessMind <span className="text-[#d99b43]">Arena Pro</span>
               </h1>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 hidden xl:block">
+              <p className="text-[10px] sm:text-[11px] text-[#8b93a4] hidden xl:block">
                 {GAME_CATALOG.length} Synced 2-Player Mind &amp; Strategy Games
               </p>
             </div>
           </div>
 
           {/* Quick Tabs + All 50 Games Launcher */}
-          <nav className="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 overflow-x-auto">
+          <nav className="order-3 lg:order-2 w-full lg:w-auto flex items-center gap-1 bg-[#101216] p-1 rounded-lg border border-white/[0.08] overflow-x-auto">
             {QUICK_TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeGame === tab.id;
@@ -231,10 +222,10 @@ export const App: React.FC = () => {
                 <button
                   key={tab.id}
                   onClick={() => setActiveGame(tab.id)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                     isActive
-                      ? tab.activeClass
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                      ? `${tab.activeClass} font-semibold`
+                      : 'text-[#8b93a4] hover:text-[#eef0f4] hover:bg-[#1d212b]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -244,16 +235,16 @@ export const App: React.FC = () => {
             })}
 
             {!isPinnedTab && (
-              <span className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 shrink-0 whitespace-nowrap">
+              <span className="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#d99b43] text-[#101216] shrink-0 whitespace-nowrap">
                 {activeMeta.shortTitle}
               </span>
             )}
 
             <button
               onClick={() => setLibraryOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border border-amber-400/40 text-amber-200 hover:border-amber-300 transition-all cursor-pointer shrink-0 whitespace-nowrap"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#1d212b] border border-white/[0.08] text-[#eef0f4] hover:border-[#d99b43]/50 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <Gamepad2 className="w-3.5 h-3.5 text-amber-400" />
+              <Gamepad2 className="w-3.5 h-3.5 text-[#d99b43]" />
               <span>All {GAME_CATALOG.length} Games</span>
             </button>
           </nav>
@@ -261,27 +252,27 @@ export const App: React.FC = () => {
           {/* Sync Status, Chat Room & Audio Toggle */}
           <div className="order-2 lg:order-3 flex items-center gap-2 shrink-0">
             <div
-              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-medium text-emerald-300"
+              className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#3d9970]/10 border border-[#3d9970]/25 text-[11px] font-medium text-[#70c79c]"
               title="Game progress & chat are saved in your browser and auto-refresh across all open tabs every 2 seconds"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Saved • Sync 2s</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3d9970]" />
+              <span>Saved · Sync 2s</span>
             </div>
 
             <button
               onClick={() => setChatOpen((o) => !o)}
-              className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+              className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                 chatOpen
-                  ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
-                  : 'bg-slate-900 border-slate-800 text-slate-200 hover:text-amber-300 hover:border-slate-700'
+                  ? 'bg-[#d99b43] text-[#101216] border-[#d99b43] font-semibold'
+                  : 'bg-[#101216] border-white/[0.08] text-[#eef0f4] hover:border-white/[0.16] hover:bg-[#1d212b]'
               }`}
               title="Toggle Player Chat Room"
               aria-label="Toggle Player Chat Room"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Chat</span>
               {!chatOpen && unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-bold flex items-center justify-center shadow">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#d99b43] text-[#101216] text-[10px] font-bold flex items-center justify-center">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -289,11 +280,11 @@ export const App: React.FC = () => {
 
             <button
               onClick={toggleSound}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-300 hover:border-slate-700 transition-colors cursor-pointer"
+              className="p-2 rounded-lg bg-[#101216] border border-white/[0.08] text-[#8b93a4] hover:text-[#eef0f4] hover:border-white/[0.16] hover:bg-[#1d212b] transition-colors cursor-pointer"
               title={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             >
-              {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
+              {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-[#5e6678]" />}
             </button>
           </div>
         </div>

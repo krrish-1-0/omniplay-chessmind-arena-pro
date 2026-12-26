@@ -177,21 +177,21 @@ export function LobbyView({
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100">
+    <div className="min-h-screen bg-[#101216] text-[#eef0f4]">
       {/* Sticky Top Bar */}
       <header className="glass-bar sticky top-0 z-30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/20">
-              <Gamepad2 className="h-5 w-5 text-white" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#d99b43] text-[#101216]">
+              <Gamepad2 className="h-5 w-5" />
             </div>
             <div>
-              <span className="block text-sm font-bold tracking-tight text-white">
+              <span className="block text-sm font-semibold tracking-tight text-[#eef0f4]">
                 OmniPlay Club
               </span>
-              <span className="block text-[11px] text-zinc-400">
-                100 Private Tabletop &amp; Arcade Rooms
+              <span className="block text-[11px] text-[#8b93a4]">
+                {GAMES_CATALOG.length} Private Tabletop &amp; Arcade Rooms
               </span>
             </div>
           </div>
@@ -215,7 +215,7 @@ export function LobbyView({
                   <Pencil className="h-3 w-3 text-zinc-500" />
                 </button>
               ) : (
-                <div className="flex items-center gap-2 rounded-2xl border border-indigo-500/40 bg-[#14141A] px-2.5 py-1.5 shadow-xl">
+                <div className="flex items-center gap-2 rounded-xl border border-[#d99b43]/40 bg-[#161920] px-2.5 py-1.5 shadow-xl">
                   <div className="flex items-center gap-1">
                     {AVATAR_COLORS.map((hex) => (
                       <button
@@ -242,12 +242,12 @@ export function LobbyView({
                       if (e.key === 'Enter') handleCommitProfile();
                       if (e.key === 'Escape') setEditingProfile(false);
                     }}
-                    className="w-28 rounded-lg border border-white/10 bg-black/50 px-2 py-0.5 text-xs text-white focus:border-indigo-400 focus:outline-none"
+                    className="w-28 rounded-lg border border-white/10 bg-[#101216] px-2 py-0.5 text-xs text-white focus:border-[#d99b43] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleCommitProfile}
-                    className="rounded-lg bg-indigo-500 p-1 text-white hover:bg-indigo-400"
+                    className="rounded-lg bg-[#d99b43] p-1 text-[#101216] hover:bg-[#e3aa58]"
                     aria-label="Save profile"
                   >
                     <Check className="h-3.5 w-3.5" />
@@ -259,9 +259,9 @@ export function LobbyView({
             {/* Join Room Code Form */}
             <form
               onSubmit={handleJoinSubmit}
-              className="flex items-center overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] focus-within:border-indigo-500/60 focus-within:ring-2 focus-within:ring-indigo-500/20"
+              className="flex items-center overflow-hidden rounded-lg border border-white/[0.08] bg-[#101216] focus-within:border-[#d99b43]/60"
             >
-              <span className="pl-2.5 text-zinc-500">
+              <span className="pl-2.5 text-[#8b93a4]">
                 <Hash className="h-3.5 w-3.5" />
               </span>
               <input
@@ -272,12 +272,12 @@ export function LobbyView({
                 }
                 placeholder="XXXX"
                 aria-label="Join room code"
-                className="w-20 bg-transparent px-1.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-zinc-100 placeholder:text-zinc-600 focus:outline-none"
+                className="w-20 bg-transparent px-1.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-[#eef0f4] placeholder:text-[#5e6678] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isConnecting || joinCode.trim().length < 3}
-                className="bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-zinc-100 transition hover:bg-indigo-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-white/[0.07] px-3 py-1.5 text-xs font-semibold text-[#eef0f4] transition hover:bg-[#d99b43] hover:text-[#101216] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Join
               </button>
@@ -290,9 +290,9 @@ export function LobbyView({
                 playClick();
                 setHubOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-indigo-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#eef0f4] transition hover:border-white/[0.15] hover:bg-[#1d212b]"
             >
-              <Globe className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5 text-[#8b93a4]" />
               <span className="hidden sm:inline">GitHub &amp; Web Games</span>
               <span className="sm:hidden">Web Hub</span>
             </button>
@@ -358,32 +358,32 @@ export function LobbyView({
         )}
 
         {/* Hero Quick-Filter Bento Bar */}
-        <section className="rounded-3xl border border-white/[0.07] bg-[#111115]/90 p-5 shadow-bento">
+        <section className="rounded-xl border border-white/[0.08] bg-[#161920] p-5 shadow-bento">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#eef0f4] sm:text-3xl">
                 Pick a game, share a 4-letter code.
               </h1>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-[#8b93a4]">
                 Zero ads, zero clutter, instant private rooms with friends or built-in AI bots.
               </p>
             </div>
 
             {/* Instant Search */}
             <div className="relative w-full lg:w-96">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b93a4]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search all 200 games..."
-                className="w-full rounded-2xl border border-white/10 bg-[#09090B] py-2.5 pl-10 pr-10 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                placeholder={`Search all ${GAMES_CATALOG.length} games...`}
+                className="w-full rounded-lg border border-white/[0.08] bg-[#101216] py-2 pl-10 pr-10 text-sm text-[#eef0f4] placeholder:text-[#5e6678] focus:border-[#d99b43]/60 focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-zinc-500 hover:text-zinc-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-[#8b93a4] hover:text-[#eef0f4]"
                   aria-label="Clear search"
                 >
                   <X className="h-4 w-4" />
@@ -393,17 +393,17 @@ export function LobbyView({
           </div>
 
           {/* 8 Category Tabs + All {GAMES_CATALOG.length} */}
-          <div className="no-scrollbar mt-5 flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar mt-5 flex items-center gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
               onClick={() => {
                 playClick();
                 setActiveCategory('all');
               }}
-              className={`shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
+              className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                 activeCategory === 'all'
-                  ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-100'
-                  : 'border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-100'
+                  ? 'border-[#d99b43]/50 bg-[#d99b43] text-[#101216] font-semibold'
+                  : 'border-white/[0.08] bg-transparent text-[#8b93a4] hover:border-white/[0.15] hover:bg-[#1d212b] hover:text-[#eef0f4]'
               }`}
             >
               All {GAMES_CATALOG.length}
@@ -419,10 +419,10 @@ export function LobbyView({
                     playClick();
                     setActiveCategory(cat.id);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                     active
-                      ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-100'
-                      : 'border-white/[0.07] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-100'
+                      ? 'border-[#d99b43]/50 bg-[#d99b43] text-[#101216] font-semibold'
+                      : 'border-white/[0.08] bg-transparent text-[#8b93a4] hover:border-white/[0.15] hover:bg-[#1d212b] hover:text-[#eef0f4]'
                   }`}
                 >
                   <span aria-hidden="true">{cat.icon}</span>
@@ -598,7 +598,7 @@ export function LobbyView({
                       type="button"
                       disabled={isConnecting}
                       onClick={() => handleCreatePrivateRoom(game)}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-semibold text-zinc-100 transition hover:border-indigo-400/50 hover:bg-indigo-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-xs font-medium text-[#eef0f4] transition hover:border-[#d99b43]/50 hover:bg-[#d99b43] hover:text-[#101216] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <span>Create Private Room</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

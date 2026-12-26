@@ -14,13 +14,6 @@ interface GameLibraryModalProps {
   onClose: () => void;
 }
 
-const ACCENT_RING: Record<string, string> = {
-  amber: 'border-amber-500/40 hover:border-amber-400',
-  emerald: 'border-emerald-500/40 hover:border-emerald-400',
-  sky: 'border-sky-500/40 hover:border-sky-400',
-  rose: 'border-rose-500/40 hover:border-rose-400',
-  violet: 'border-violet-500/40 hover:border-violet-400',
-};
 
 const CATEGORIES: (GameCategory | 'all')[] = [
   'all',
@@ -67,20 +60,20 @@ export const GameLibraryModal: React.FC<GameLibraryModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-3xl bg-[#0c111d] border border-slate-700/80 shadow-[0_32px_90px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-xl bg-[#161920] border border-white/[0.1] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-950/60">
+        <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-[#101216]/60">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow">
+            <div className="w-9 h-9 rounded-lg bg-[#d99b43] text-[#101216] flex items-center justify-center">
               <Gamepad2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-base sm:text-lg font-extrabold text-white">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[#eef0f4]">
                 50 Two-Player Mind &amp; Strategy Games
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#8b93a4]">
                 Every game saves in your browser &amp; auto-syncs across open tabs every 2s
               </p>
             </div>
@@ -150,10 +143,10 @@ export const GameLibraryModal: React.FC<GameLibraryModalProps> = ({
                   onSelectGame(game.id);
                   onClose();
                 }}
-                className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                   isActive
-                    ? 'bg-amber-500/15 border-amber-400 ring-1 ring-amber-400/60'
-                    : `bg-slate-900/75 ${ACCENT_RING[game.accent] ?? 'border-slate-800'} hover:bg-slate-800/80`
+                    ? 'bg-[#d99b43]/12 border-[#d99b43] ring-1 ring-[#d99b43]/40'
+                    : 'bg-[#101216] border-white/[0.08] hover:border-white/[0.16] hover:bg-[#1d212b]'
                 }`}
               >
                 <div>
