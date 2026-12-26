@@ -287,7 +287,7 @@ export const HexGame: React.FC = () => {
   return (
     <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-[#161920]/85 border border-white/[0.08]">
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs font-semibold text-rose-300">
           <Users className="w-3.5 h-3.5" />
           <span>Hex (11×11 Connection) • 2-Player Only Mind Duel</span>
@@ -306,7 +306,7 @@ export const HexGame: React.FC = () => {
           )}
           <button
             onClick={() => setShowRules((r) => !r)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:border-amber-500/40 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#101216] border border-white/[0.08] text-slate-300 hover:border-amber-500/40 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
             How to Play
@@ -314,7 +314,7 @@ export const HexGame: React.FC = () => {
           <button
             onClick={handleUndo}
             disabled={history.length === 0}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#1d212b] hover:bg-[#2a3040] disabled:opacity-40 text-slate-100 cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
             Undo
@@ -344,7 +344,7 @@ export const HexGame: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
         {/* Hex Rhombus SVG Board */}
-        <div className="p-3 sm:p-5 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 shadow-[0_24px_60px_rgba(0,0,0,0.8)] flex flex-col items-center">
+        <div className="p-3 sm:p-5 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-white/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.8)] flex flex-col items-center">
           <div className="w-full max-w-[660px]">
             <svg viewBox={`0 0 ${svgWidth.toFixed(1)} ${svgHeight.toFixed(1)}`} className="w-full h-auto select-none">
               {/* Edge connection guide bars */}
@@ -454,7 +454,7 @@ export const HexGame: React.FC = () => {
         </div>
 
         {/* Right: Scoreboard & Status */}
-        <div className="bg-slate-900/75 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
+        <div className="bg-slate-900/75 border border-white/[0.08] rounded-2xl p-5 flex flex-col gap-4">
           {winInfo ? (
             <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/60 text-center">
               <Trophy className="w-5 h-5 text-amber-300 mx-auto mb-1" />
@@ -466,7 +466,7 @@ export const HexGame: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div className="px-4 py-3 rounded-xl bg-[#101216]/90 border border-white/[0.08]">
               <div className="text-xs uppercase tracking-wider text-slate-400 mb-1">Active Turn</div>
               <div className="flex items-center gap-2.5">
                 <span
@@ -493,7 +493,7 @@ export const HexGame: React.FC = () => {
               className={`p-3.5 rounded-xl border text-center ${
                 !isGameOver && turn === 'R'
                   ? 'bg-rose-500/15 border-rose-400'
-                  : 'bg-slate-950/70 border-slate-800'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="text-[11px] uppercase tracking-wider text-rose-300">Crimson P1</div>
@@ -503,7 +503,7 @@ export const HexGame: React.FC = () => {
               className={`p-3.5 rounded-xl border text-center ${
                 !isGameOver && turn === 'B'
                   ? 'bg-sky-500/15 border-sky-400'
-                  : 'bg-slate-950/70 border-slate-800'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="text-[11px] uppercase tracking-wider text-sky-300">Azure P2</div>
@@ -511,7 +511,7 @@ export const HexGame: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1.5">
+          <div className="p-3.5 rounded-xl bg-[#101216]/80 border border-white/[0.08] text-xs text-slate-400 space-y-1.5">
             <div className="flex justify-between">
               <span>Board size</span>
               <span className="font-mono-code font-bold text-slate-200">11 × 11 (121 hexes)</span>

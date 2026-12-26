@@ -61,7 +61,7 @@ class RoomErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="flex-1 flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-slate-900 border border-rose-500/40 rounded-2xl p-6 text-center space-y-4">
+          <div className="max-w-md w-full bg-[#161920] border border-rose-500/40 rounded-2xl p-6 text-center space-y-4">
             <AlertTriangle className="w-10 h-10 text-rose-400 mx-auto" />
             <h2 className="text-lg font-bold text-white">{this.props.gameName} encountered an issue</h2>
             <p className="text-xs text-slate-400">{this.state.message}</p>

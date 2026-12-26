@@ -200,7 +200,7 @@ export const CheckersGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[500px] aspect-square p-2.5 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl grid grid-cols-8 grid-rows-8">
+      <div className="w-full max-w-[500px] aspect-square p-2.5 rounded-2xl bg-[#161920] border border-white/[0.11] shadow-2xl grid grid-cols-8 grid-rows-8">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const dark = (r + c) % 2 === 1;
@@ -211,7 +211,7 @@ export const CheckersGame: React.FC = () => {
                 key={`${r}-${c}`}
                 onClick={() => dark && handleCell(r, c)}
                 className={`relative flex items-center justify-center ${
-                  dark ? 'bg-slate-800' : 'bg-amber-100/15'
+                  dark ? 'bg-[#1d212b]' : 'bg-amber-100/15'
                 } ${isSel ? 'ring-2 ring-inset ring-amber-400 bg-amber-500/20' : ''} ${
                   isTarget ? 'cursor-pointer bg-emerald-500/20' : dark ? 'cursor-pointer' : 'cursor-default'
                 }`}
@@ -429,7 +429,7 @@ export const NineMensMorrisGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[480px] aspect-square rounded-3xl bg-slate-900 border border-slate-700 p-4 shadow-2xl">
+      <div className="w-full max-w-[480px] aspect-square rounded-3xl bg-[#161920] border border-white/[0.11] p-4 shadow-2xl">
         <svg viewBox="0 0 100 100" className="w-full h-full">
           {/* Concentric squares & crossbars */}
           {[10, 23, 36].map((pad) => (
@@ -594,7 +594,7 @@ export const FoxAndHoundsGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[480px] aspect-square p-2 rounded-2xl bg-slate-900 border border-slate-700 grid grid-cols-8 grid-rows-8">
+      <div className="w-full max-w-[480px] aspect-square p-2 rounded-2xl bg-[#161920] border border-white/[0.11] grid grid-cols-8 grid-rows-8">
         {Array.from({ length: 8 }).map((_, r) =>
           Array.from({ length: 8 }).map((__, c) => {
             const dark = (r + c) % 2 === 1;
@@ -608,7 +608,7 @@ export const FoxAndHoundsGame: React.FC = () => {
                 key={`${r}-${c}`}
                 onClick={() => dark && handleCell(r, c)}
                 className={`relative flex items-center justify-center ${
-                  dark ? 'bg-slate-800' : 'bg-amber-100/15'
+                  dark ? 'bg-[#1d212b]' : 'bg-amber-100/15'
                 } ${r === 0 && dark ? 'border-t-2 border-amber-500/50' : ''} ${
                   isSel ? 'ring-2 ring-inset ring-sky-400' : ''
                 } ${isTarget ? 'bg-emerald-500/20 cursor-pointer' : dark ? 'cursor-pointer' : ''}`}
@@ -770,7 +770,7 @@ export const KonaneGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[440px] aspect-square p-2.5 rounded-2xl bg-slate-900 border border-slate-700 grid grid-cols-6 grid-rows-6 gap-1.5">
+      <div className="w-full max-w-[440px] aspect-square p-2.5 rounded-2xl bg-[#161920] border border-white/[0.11] grid grid-cols-6 grid-rows-6 gap-1.5">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isSel = selected?.[0] === r && selected?.[1] === c;
@@ -791,8 +791,8 @@ export const KonaneGame: React.FC = () => {
                     : isTarget
                     ? 'bg-emerald-500/20 border-emerald-400'
                     : isOpenHint
-                    ? 'bg-slate-800 border-amber-400/60 animate-pulse'
-                    : 'bg-slate-950/80 border-slate-800 hover:border-slate-600'
+                    ? 'bg-[#1d212b] border-amber-400/60 animate-pulse'
+                    : 'bg-[#101216]/90 border-white/[0.08] hover:border-white/[0.15]'
                 }`}
               >
                 {cell && (
@@ -895,7 +895,7 @@ export const BreakthroughGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[480px] aspect-square p-2 rounded-2xl bg-slate-900 border border-slate-700 grid grid-cols-8 grid-rows-8 gap-0.5">
+      <div className="w-full max-w-[480px] aspect-square p-2 rounded-2xl bg-[#161920] border border-white/[0.11] grid grid-cols-8 grid-rows-8 gap-0.5">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const dark = (r + c) % 2 === 1;
@@ -906,7 +906,7 @@ export const BreakthroughGame: React.FC = () => {
                 key={`${r}-${c}`}
                 onClick={() => handleCell(r, c)}
                 className={`relative flex items-center justify-center rounded-sm cursor-pointer ${
-                  dark ? 'bg-slate-800' : 'bg-slate-900'
+                  dark ? 'bg-[#1d212b]' : 'bg-[#161920]'
                 } ${isSel ? 'ring-2 ring-amber-400 bg-amber-500/20' : ''} ${
                   isTarget ? 'bg-emerald-500/20 ring-1 ring-emerald-400/70' : ''
                 }`}
@@ -1049,7 +1049,7 @@ export const FanoronaGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[440px] aspect-square p-4 rounded-3xl bg-slate-900 border border-slate-700 grid grid-cols-5 grid-rows-5 gap-2">
+      <div className="w-full max-w-[440px] aspect-square p-4 rounded-3xl bg-[#161920] border border-white/[0.11] grid grid-cols-5 grid-rows-5 gap-2">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isSel = selected?.[0] === r && selected?.[1] === c;
@@ -1065,8 +1065,8 @@ export const FanoronaGame: React.FC = () => {
                     : isTarget
                     ? 'bg-emerald-500/20 border-emerald-400'
                     : isDiagNode
-                    ? 'bg-slate-800/80 border-slate-700'
-                    : 'bg-slate-950/80 border-slate-800'
+                    ? 'bg-[#1d212b]/90 border-white/[0.11]'
+                    : 'bg-[#101216]/90 border-white/[0.08]'
                 }`}
               >
                 {cell && (
@@ -1220,7 +1220,7 @@ export const AlquerqueGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[440px] aspect-square p-4 rounded-3xl bg-slate-900 border border-slate-700 grid grid-cols-5 grid-rows-5 gap-2">
+      <div className="w-full max-w-[440px] aspect-square p-4 rounded-3xl bg-[#161920] border border-white/[0.11] grid grid-cols-5 grid-rows-5 gap-2">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isSel = activeSel?.[0] === r && activeSel?.[1] === c;
@@ -1234,7 +1234,7 @@ export const AlquerqueGame: React.FC = () => {
                     ? 'bg-amber-500/20 border-amber-400'
                     : isTarget
                     ? 'bg-emerald-500/20 border-emerald-400'
-                    : 'bg-slate-950/80 border-slate-800 hover:border-slate-600'
+                    : 'bg-[#101216]/90 border-white/[0.08] hover:border-white/[0.15]'
                 }`}
               >
                 {cell && (
@@ -1410,7 +1410,7 @@ export const HnefataflGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[480px] aspect-square p-2.5 rounded-2xl bg-slate-900 border border-slate-700 grid grid-cols-7 grid-rows-7 gap-1">
+      <div className="w-full max-w-[480px] aspect-square p-2.5 rounded-2xl bg-[#161920] border border-white/[0.11] grid grid-cols-7 grid-rows-7 gap-1">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const restricted = isRestrictedSquare(r, c);
@@ -1427,7 +1427,7 @@ export const HnefataflGame: React.FC = () => {
                     ? 'bg-emerald-500/20 border-emerald-400'
                     : restricted
                     ? 'bg-amber-950/50 border-amber-600/40'
-                    : 'bg-slate-950/75 border-slate-800 hover:border-slate-600'
+                    : 'bg-slate-950/75 border-white/[0.08] hover:border-white/[0.15]'
                 }`}
               >
                 {cell === 'K' && (

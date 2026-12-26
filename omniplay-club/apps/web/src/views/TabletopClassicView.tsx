@@ -1440,7 +1440,7 @@ export default function TabletopClassicView({ room, state, sessionId }: ViewProp
         <div className="relative h-6 w-full rounded-full bg-gradient-to-r from-sky-500/40 via-zinc-800 to-rose-500/40 border border-white/10">
           {(isClueGiver || board.phase === 'reveal') && (
             <div
-              className="absolute top-0 bottom-0 w-2 -ml-1 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]"
+              className="absolute top-0 bottom-0 w-2 -ml-1 rounded-full bg-emerald-400 shadow-sm"
               style={{ left: `${board.targetValue}%` }}
             />
           )}

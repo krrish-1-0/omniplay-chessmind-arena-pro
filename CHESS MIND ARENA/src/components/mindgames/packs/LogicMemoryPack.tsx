@@ -120,7 +120,7 @@ export const BullsCowsGame: React.FC = () => {
         {state.winner === null && (
           <form
             onSubmit={submitForm}
-            className="p-4 rounded-2xl bg-slate-900 border border-slate-700 flex flex-wrap items-center gap-2"
+            className="p-4 rounded-2xl bg-[#161920] border border-white/[0.11] flex flex-wrap items-center gap-2"
           >
             <input
               type={b.phase !== 'play' && !showInput ? 'password' : 'text'}
@@ -131,13 +131,13 @@ export const BullsCowsGame: React.FC = () => {
                   ? `P${state.turn}: Guess 4 unique digits...`
                   : `P${b.phase === 'setup1' ? 1 : 2}: Enter 4 unique secret digits...`
               }
-              className="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono-code text-sm text-white focus:outline-none focus:border-amber-500"
+              className="flex-1 min-w-[180px] bg-[#101216] border border-white/[0.11] rounded-xl px-3.5 py-2.5 font-mono-code text-sm text-white focus:outline-none focus:border-amber-500"
             />
             {b.phase !== 'play' && (
               <button
                 type="button"
                 onClick={() => setShowInput((v) => !v)}
-                className="p-2.5 rounded-xl bg-slate-800 text-slate-300 cursor-pointer"
+                className="p-2.5 rounded-xl bg-[#1d212b] text-slate-300 cursor-pointer"
                 title={showInput ? 'Hide digits' : 'Show digits'}
               >
                 {showInput ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -159,7 +159,7 @@ export const BullsCowsGame: React.FC = () => {
               { title: 'Player 1 Guesses', list: b.guesses1, color: 'text-amber-300' },
               { title: 'Player 2 Guesses', list: b.guesses2, color: 'text-sky-300' },
             ].map((col, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
+              <div key={idx} className="p-4 rounded-2xl bg-[#161920]/90 border border-white/[0.08]">
                 <h4 className={`text-xs font-bold uppercase tracking-wider mb-2 ${col.color}`}>
                   {col.title}
                 </h4>
@@ -170,7 +170,7 @@ export const BullsCowsGame: React.FC = () => {
                     col.list.map((g, gi) => (
                       <div
                         key={gi}
-                        className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono-code"
+                        className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#101216] border border-white/[0.08] text-xs font-mono-code"
                       >
                         <span className="font-bold text-white">{g.guess}</span>
                         <span>
@@ -296,7 +296,7 @@ export const MemoryDuelGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[500px] grid grid-cols-6 gap-2 p-3.5 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[500px] grid grid-cols-6 gap-2 p-3.5 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {b.cards.map((sym, idx) => {
           const isMatched = b.matched[idx];
           const isRevealed = isMatched || b.flipped.includes(idx);
@@ -310,7 +310,7 @@ export const MemoryDuelGame: React.FC = () => {
                   ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300 opacity-75 cursor-default'
                   : isRevealed
                   ? 'bg-amber-500/20 border-amber-400 text-amber-200 cursor-default'
-                  : 'bg-slate-950 border-slate-700 hover:border-violet-400 text-slate-600 cursor-pointer'
+                  : 'bg-[#101216] border-white/[0.11] hover:border-violet-400 text-slate-600 cursor-pointer'
               }`}
             >
               {isRevealed ? sym : '?'}
@@ -394,7 +394,7 @@ export const WordChainGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-xl p-5 rounded-3xl bg-slate-900 border border-slate-700 space-y-4">
+      <div className="w-full max-w-xl p-5 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-4">
         {state.winner === null && (
           <form onSubmit={submitWord} className="flex flex-wrap gap-2">
             <input
@@ -404,7 +404,7 @@ export const WordChainGame: React.FC = () => {
               placeholder={
                 requiredLetter ? `Word starting with ${requiredLetter}...` : 'Opening word...'
               }
-              className="flex-1 min-w-[180px] bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+              className="flex-1 min-w-[180px] bg-[#101216] border border-white/[0.11] rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
             />
             <button
               type="submit"
@@ -423,7 +423,7 @@ export const WordChainGame: React.FC = () => {
           </form>
         )}
 
-        <div className="flex flex-wrap gap-2 min-h-[80px] max-h-60 overflow-y-auto p-3 rounded-2xl bg-slate-950 border border-slate-800">
+        <div className="flex flex-wrap gap-2 min-h-[80px] max-h-60 overflow-y-auto p-3 rounded-2xl bg-[#101216] border border-white/[0.08]">
           {words.length === 0 ? (
             <span className="text-xs text-slate-500 m-auto">Chain is empty — enter the first word!</span>
           ) : (
@@ -567,7 +567,7 @@ export const BattleshipGame: React.FC = () => {
         state.history.length === 0 ? (
           <button
             onClick={reset}
-            className="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-sky-300 cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#101216] border border-white/[0.08] text-xs text-sky-300 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Reshuffle Fleets
@@ -584,8 +584,8 @@ export const BattleshipGame: React.FC = () => {
             key={sea.owner}
             className={`p-4 rounded-3xl border transition-all ${
               sea.active && state.winner === null
-                ? 'bg-slate-900 border-sky-400/70 shadow-lg'
-                : 'bg-slate-900/60 border-slate-800 opacity-75'
+                ? 'bg-[#161920] border-sky-400/70 shadow-lg'
+                : 'bg-[#161920]/80 border-white/[0.08] opacity-75'
             }`}
           >
             <div className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3 text-center">
@@ -606,10 +606,10 @@ export const BattleshipGame: React.FC = () => {
                         hit
                           ? 'bg-rose-500/80 border-rose-300 text-white'
                           : miss
-                          ? 'bg-slate-800 border-slate-700 text-slate-500'
+                          ? 'bg-[#1d212b] border-white/[0.11] text-slate-500'
                           : canFire
                           ? 'bg-sky-950/60 border-sky-700/50 hover:bg-sky-500/25 hover:border-sky-300 cursor-pointer'
-                          : 'bg-slate-950 border-slate-800/70'
+                          : 'bg-[#101216] border-slate-800/70'
                       }`}
                     >
                       {hit ? '💥' : miss ? '•' : ''}
@@ -748,7 +748,7 @@ export const MinesweeperDuelGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[440px] aspect-square grid grid-cols-8 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[440px] aspect-square grid grid-cols-8 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {b.revealed.map((row, r) =>
           row.map((rev, c) => {
             const isMine = b.mines[r][c];
@@ -762,8 +762,8 @@ export const MinesweeperDuelGame: React.FC = () => {
                   rev && isMine
                     ? 'bg-rose-600/80 border-rose-300 text-white'
                     : rev
-                    ? 'bg-slate-950/70 border-slate-800 text-emerald-300'
-                    : 'bg-slate-800 border-slate-600 hover:border-amber-400 cursor-pointer'
+                    ? 'bg-[#101216]/85 border-white/[0.08] text-emerald-300'
+                    : 'bg-[#1d212b] border-white/[0.15] hover:border-amber-400 cursor-pointer'
                 }`}
               >
                 {rev ? (
@@ -839,7 +839,7 @@ export const Magic15Game: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-xl p-6 rounded-3xl bg-slate-900 border border-slate-700 space-y-5">
+      <div className="w-full max-w-xl p-6 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-5">
         <div className="grid grid-cols-3 sm:grid-cols-9 gap-2">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
             const owner = owners[num - 1];
@@ -853,7 +853,7 @@ export const Magic15Game: React.FC = () => {
                     ? 'bg-amber-500 border-amber-300 text-slate-950'
                     : owner === 2
                     ? 'bg-sky-500 border-sky-300 text-slate-950'
-                    : 'bg-slate-950 border-slate-700 text-white hover:border-amber-400 cursor-pointer'
+                    : 'bg-[#101216] border-white/[0.11] text-white hover:border-amber-400 cursor-pointer'
                 }`}
               >
                 {num}
@@ -863,13 +863,13 @@ export const Magic15Game: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-4 text-center text-xs">
-          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div className="p-3 rounded-xl bg-[#101216] border border-white/[0.08]">
             <div className="text-amber-300 font-bold mb-1">Player 1 Digits</div>
             <div className="font-mono-code text-sm text-white">
               {owners.map((o, i) => (o === 1 ? i + 1 : null)).filter(Boolean).join(', ') || '—'}
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div className="p-3 rounded-xl bg-[#101216] border border-white/[0.08]">
             <div className="text-sky-300 font-bold mb-1">Player 2 Digits</div>
             <div className="font-mono-code text-sm text-white">
               {owners.map((o, i) => (o === 2 ? i + 1 : null)).filter(Boolean).join(', ') || '—'}

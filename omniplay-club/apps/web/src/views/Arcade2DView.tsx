@@ -733,7 +733,7 @@ export default function Arcade2DView({ room, state, sessionId, game }: ViewProps
       {/* Live Scoreboard */}
       <div className="w-full max-w-4xl mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#111115]/95 px-5 py-3 shadow-lg">
         <div className="flex items-center gap-3">
-          <span className="h-3.5 w-3.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
+          <span className="h-3.5 w-3.5 rounded-full bg-sky-400 shadow-sm" />
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
               {pLeft?.nickname ?? 'Player 1'} {mySeat === 0 ? '(You)' : ''}
@@ -760,7 +760,7 @@ export default function Arcade2DView({ room, state, sessionId, game }: ViewProps
             </div>
             <div className="text-2xl font-black text-white tabular-nums">{scoreRight}</div>
           </div>
-          <span className="h-3.5 w-3.5 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.8)]" />
+          <span className="h-3.5 w-3.5 rounded-full bg-rose-500 shadow-sm" />
         </div>
       </div>
 

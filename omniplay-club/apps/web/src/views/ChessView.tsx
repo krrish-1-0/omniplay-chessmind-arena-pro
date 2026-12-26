@@ -408,7 +408,7 @@ export default function ChessView({ room, state, sessionId, game }: GameViewProp
         {/* Chessboard Container */}
         <div className="relative w-full max-w-[600px] select-none">
           <div
-            className="grid aspect-square w-full overflow-hidden rounded-xl border-2 border-white/[0.12] bg-[#0B0B0F] shadow-2xl"
+            className="grid aspect-square w-full overflow-hidden rounded-xl border-2 border-white/[0.12] bg-[#101216] shadow-2xl"
             style={{
               gridTemplateColumns: `repeat(${boardSize}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${boardSize}, minmax(0, 1fr))`,
@@ -421,7 +421,7 @@ export default function ChessView({ room, state, sessionId, game }: GameViewProp
                   return (
                     <div
                       key={`${r}-${c}`}
-                      className="bg-[#09090B]"
+                      className="bg-[#101216]"
                     />
                   );
                 }

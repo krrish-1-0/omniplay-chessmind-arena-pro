@@ -474,7 +474,7 @@ export default function LudoView({ room, state, sessionId, game }: GameViewProps
               })}
             </svg>
           ) : playerCount === 4 ? (
-            <svg viewBox="0 0 600 600" className="h-auto w-full select-none rounded-xl bg-[#0F172A]">
+            <svg viewBox="0 0 600 600" className="h-auto w-full select-none rounded-xl bg-[#101216]">
               {/* 4 Corner Yards */}
               {[
                 { seat: 0, x: 0, y: 0 },
@@ -644,7 +644,7 @@ export default function LudoView({ room, state, sessionId, game }: GameViewProps
             </svg>
           ) : (
             /* Radial 6P / 8P Ludo Ring */
-            <svg viewBox="0 0 600 600" className="h-auto w-full select-none rounded-xl bg-[#0F172A]">
+            <svg viewBox="0 0 600 600" className="h-auto w-full select-none rounded-xl bg-[#101216]">
               {/* Track Ring */}
               <circle
                 cx="300"

@@ -465,8 +465,8 @@ export default function StrategyGridView({ room, state, sessionId, game }: GameV
                           : val === 2
                             ? 'border-amber-200 bg-amber-400 shadow-inner'
                             : isHoveredCol
-                              ? 'border-blue-300/60 bg-[#0B1633]'
-                              : 'border-blue-900/70 bg-[#090D1A]'
+                              ? 'border-blue-300/60 bg-[#101216]'
+                              : 'border-blue-900/70 bg-[#101216]'
                       } ${isLast ? 'ring-2 ring-white' : ''}`}
                     />
                   );
@@ -586,7 +586,7 @@ export default function StrategyGridView({ room, state, sessionId, game }: GameV
                 if (isCheckers) {
                   bgClass = isDark ? 'bg-[#7C5233]' : 'bg-[#EAD7B7]';
                 } else if (isReversi) {
-                  bgClass = 'bg-[#0F6E43] border border-emerald-950/60';
+                  bgClass = 'bg-[#101216] border border-emerald-950/60';
                 } else {
                   bgClass = 'bg-[#14161F] border border-white/[0.08]';
                 }

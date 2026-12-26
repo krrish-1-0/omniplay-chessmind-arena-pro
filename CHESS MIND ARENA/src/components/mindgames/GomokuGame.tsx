@@ -186,7 +186,7 @@ export const GomokuGame: React.FC = () => {
   return (
     <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-[#161920]/85 border border-white/[0.08]">
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-semibold text-amber-300">
           <Users className="w-3.5 h-3.5" />
           <span>Gomoku (15×15 Five-in-a-Row) • 2-Player Only Mind Duel</span>
@@ -195,7 +195,7 @@ export const GomokuGame: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowRules((r) => !r)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:border-amber-500/40 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#101216] border border-white/[0.08] text-slate-300 hover:border-amber-500/40 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
             How to Play
@@ -203,7 +203,7 @@ export const GomokuGame: React.FC = () => {
           <button
             onClick={handleUndo}
             disabled={history.length === 0}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#1d212b] hover:bg-[#2a3040] disabled:opacity-40 text-slate-100 cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
             Undo
@@ -288,7 +288,7 @@ export const GomokuGame: React.FC = () => {
                       {canPlace && (
                         <span
                           className={`w-[74%] h-[74%] rounded-full opacity-0 group-hover:opacity-45 transition-opacity z-10 ${
-                            turn === 'B' ? 'bg-slate-950' : 'bg-white'
+                            turn === 'B' ? 'bg-[#101216]' : 'bg-white'
                           }`}
                         />
                       )}
@@ -298,7 +298,7 @@ export const GomokuGame: React.FC = () => {
                         <span
                           className={`w-[84%] h-[84%] rounded-full z-20 animate-disc-pop shadow-[0_3px_6px_rgba(0,0,0,0.55)] border flex items-center justify-center ${
                             cell === 'B'
-                              ? 'bg-gradient-to-br from-slate-700 via-slate-900 to-black border-slate-600'
+                              ? 'bg-gradient-to-br from-slate-700 via-slate-900 to-black border-white/[0.15]'
                               : 'bg-gradient-to-br from-white via-slate-100 to-slate-300 border-slate-200'
                           } ${isWinCell ? 'ring-2 ring-amber-400 scale-105' : ''}`}
                         >
@@ -320,7 +320,7 @@ export const GomokuGame: React.FC = () => {
         </div>
 
         {/* Right: Scoreboard & Status */}
-        <div className="bg-slate-900/75 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
+        <div className="bg-slate-900/75 border border-white/[0.08] rounded-2xl p-5 flex flex-col gap-4">
           {winInfo ? (
             <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/60 text-center">
               <Trophy className="w-5 h-5 text-amber-300 mx-auto mb-1" />
@@ -330,17 +330,17 @@ export const GomokuGame: React.FC = () => {
               <p className="text-xs text-slate-300 mt-1">Five stones aligned in {history.length} moves</p>
             </div>
           ) : isDraw ? (
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-700 text-center">
+            <div className="p-4 rounded-xl bg-[#101216] border border-white/[0.11] text-center">
               <p className="font-display text-lg font-bold text-slate-200">Board Full — Draw!</p>
             </div>
           ) : (
-            <div className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div className="px-4 py-3 rounded-xl bg-[#101216]/90 border border-white/[0.08]">
               <div className="text-xs uppercase tracking-wider text-slate-400 mb-1">Active Turn</div>
               <div className="flex items-center gap-2.5">
                 <span
                   className={`w-4 h-4 rounded-full border ${
                     turn === 'B'
-                      ? 'bg-slate-900 border-slate-500'
+                      ? 'bg-[#161920] border-slate-500'
                       : 'bg-slate-100 border-white'
                   }`}
                 />
@@ -356,13 +356,13 @@ export const GomokuGame: React.FC = () => {
               className={`p-3 rounded-xl border text-center ${
                 !isGameOver && turn === 'B'
                   ? 'bg-amber-500/15 border-amber-400'
-                  : 'bg-slate-950/70 border-slate-800'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="text-[11px] uppercase tracking-wider text-slate-400">P1 Wins</div>
               <div className="font-mono-code text-xl font-bold text-amber-300">{scores.p1}</div>
             </div>
-            <div className="p-3 rounded-xl border bg-slate-950/70 border-slate-800 text-center">
+            <div className="p-3 rounded-xl border bg-[#101216]/85 border-white/[0.08] text-center">
               <div className="text-[11px] uppercase tracking-wider text-slate-400">Draws</div>
               <div className="font-mono-code text-xl font-bold text-slate-300">{scores.draws}</div>
             </div>
@@ -370,7 +370,7 @@ export const GomokuGame: React.FC = () => {
               className={`p-3 rounded-xl border text-center ${
                 !isGameOver && turn === 'W'
                   ? 'bg-sky-500/15 border-sky-400'
-                  : 'bg-slate-950/70 border-slate-800'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="text-[11px] uppercase tracking-wider text-slate-400">P2 Wins</div>
@@ -378,7 +378,7 @@ export const GomokuGame: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1.5">
+          <div className="p-3.5 rounded-xl bg-[#101216]/80 border border-white/[0.08] text-xs text-slate-400 space-y-1.5">
             <div className="flex justify-between">
               <span>Moves played</span>
               <span className="font-mono-code font-bold text-slate-200">{history.length}</span>

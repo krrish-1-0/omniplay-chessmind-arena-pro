@@ -92,19 +92,19 @@ const TILE_2048_STYLES: Record<number, string> = {
   16: 'bg-orange-500 text-white border-orange-400',
   32: 'bg-rose-500 text-white border-rose-400',
   64: 'bg-red-600 text-white border-red-400',
-  128: 'bg-amber-400 text-zinc-950 border-amber-200 shadow-[0_0_14px_rgba(251,191,36,0.4)]',
-  256: 'bg-amber-500 text-zinc-950 border-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.5)]',
-  512: 'bg-emerald-500 text-white border-emerald-300 shadow-[0_0_18px_rgba(16,185,129,0.5)]',
-  1024: 'bg-sky-500 text-white border-sky-300 shadow-[0_0_20px_rgba(14,165,233,0.6)]',
-  2048: 'bg-violet-500 text-white border-violet-300 shadow-[0_0_24px_rgba(139,92,246,0.75)]',
+  128: 'bg-amber-400 text-zinc-950 border-amber-200 shadow-sm',
+  256: 'bg-amber-500 text-zinc-950 border-amber-300 shadow-sm',
+  512: 'bg-emerald-500 text-white border-emerald-300 shadow-sm',
+  1024: 'bg-sky-500 text-white border-sky-300 shadow-sm',
+  2048: 'bg-violet-500 text-white border-violet-300 shadow-sm',
 };
 
 const FLOOD_COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
 const SIMON_PADS = [
-  { id: 0, label: 'Red', idle: 'bg-rose-600/75 border-rose-400/50', lit: 'bg-rose-400 border-white shadow-[0_0_32px_rgba(244,63,94,0.9)] scale-[1.03]' },
-  { id: 1, label: 'Blue', idle: 'bg-sky-600/75 border-sky-400/50', lit: 'bg-sky-400 border-white shadow-[0_0_32px_rgba(56,189,248,0.9)] scale-[1.03]' },
-  { id: 2, label: 'Green', idle: 'bg-emerald-600/75 border-emerald-400/50', lit: 'bg-emerald-400 border-white shadow-[0_0_32px_rgba(52,211,153,0.9)] scale-[1.03]' },
-  { id: 3, label: 'Yellow', idle: 'bg-amber-500/75 border-amber-300/50', lit: 'bg-amber-300 border-white shadow-[0_0_32px_rgba(251,191,36,0.9)] scale-[1.03]' },
+  { id: 0, label: 'Red', idle: 'bg-rose-600/75 border-rose-400/50', lit: 'bg-rose-400 border-white shadow-sm scale-[1.03]' },
+  { id: 1, label: 'Blue', idle: 'bg-sky-600/75 border-sky-400/50', lit: 'bg-sky-400 border-white shadow-sm scale-[1.03]' },
+  { id: 2, label: 'Green', idle: 'bg-emerald-600/75 border-emerald-400/50', lit: 'bg-emerald-400 border-white shadow-sm scale-[1.03]' },
+  { id: 3, label: 'Yellow', idle: 'bg-amber-500/75 border-amber-300/50', lit: 'bg-amber-300 border-white shadow-sm scale-[1.03]' },
 ];
 
 const MEMORY_SYMBOLS = ['★', '♦', '♣', '♠', '▲', '●', '◆', '✦'];
@@ -496,7 +496,7 @@ export default function PuzzleRaceView({ room, state, sessionId, game }: ViewPro
                   }}
                   className={`aspect-square rounded-xl border-2 transition-all ${
                     isOn
-                      ? 'border-amber-200 bg-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.75)]'
+                      ? 'border-amber-200 bg-amber-400 shadow-sm'
                       : 'border-white/10 bg-zinc-900 hover:border-white/25'
                   }`}
                 />

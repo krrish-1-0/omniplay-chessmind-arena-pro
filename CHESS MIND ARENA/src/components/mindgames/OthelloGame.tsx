@@ -322,8 +322,8 @@ export const OthelloGame: React.FC = () => {
   return (
     <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-slate-900/70 border border-slate-800">
-        <div className="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 p-3 rounded-2xl bg-[#161920]/85 border border-white/[0.08]">
+        <div className="inline-flex rounded-xl bg-[#101216] p-1 border border-white/[0.08]">
           <button
             onClick={() => resetGame(false)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
@@ -346,7 +346,7 @@ export const OthelloGame: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowRules((r) => !r)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#101216] border border-white/[0.08] text-slate-300 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 text-emerald-400" />
             Strategy Guide
@@ -354,7 +354,7 @@ export const OthelloGame: React.FC = () => {
           <button
             onClick={handleUndo}
             disabled={history.length === 0}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#1d212b] hover:bg-[#2a3040] disabled:opacity-40 text-slate-100 cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
             Undo
@@ -411,7 +411,7 @@ export const OthelloGame: React.FC = () => {
                         <div
                           className={`w-[78%] h-[78%] rounded-full animate-disc-pop shadow-[0_4px_10px_rgba(0,0,0,0.6)] border-2 ${
                             cell === 'B'
-                              ? 'bg-gradient-to-br from-slate-700 via-slate-900 to-black border-slate-600'
+                              ? 'bg-gradient-to-br from-slate-700 via-slate-900 to-black border-white/[0.15]'
                               : 'bg-gradient-to-br from-white via-slate-100 to-slate-300 border-white'
                           }`}
                         />
@@ -431,7 +431,7 @@ export const OthelloGame: React.FC = () => {
         </div>
 
         {/* Right: Scoreboard & Status */}
-        <div className="bg-slate-900/75 border border-slate-800 rounded-2xl p-5 flex flex-col gap-4">
+        <div className="bg-slate-900/75 border border-white/[0.08] rounded-2xl p-5 flex flex-col gap-4">
           {winnerText ? (
             <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-slate-900 border border-emerald-400/50 text-center">
               <Trophy className="w-5 h-5 text-amber-300 mx-auto mb-1" />
@@ -441,13 +441,13 @@ export const OthelloGame: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div className="px-4 py-3 rounded-xl bg-[#101216]/90 border border-white/[0.08]">
               <div className="text-xs uppercase tracking-wider text-slate-400 mb-1">Active Turn</div>
               <div className="flex items-center gap-2.5">
                 <span
                   className={`w-4 h-4 rounded-full border ${
                     turn === 'B'
-                      ? 'bg-slate-900 border-slate-500'
+                      ? 'bg-[#161920] border-slate-500'
                       : 'bg-slate-100 border-white'
                   }`}
                 />
@@ -470,12 +470,12 @@ export const OthelloGame: React.FC = () => {
             <div
               className={`p-3.5 rounded-xl border ${
                 turn === 'B' && !gameOver
-                  ? 'bg-slate-800/90 border-amber-400/60'
-                  : 'bg-slate-950/70 border-slate-800'
+                  ? 'bg-[#1d212b]/95 border-amber-400/60'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="w-3.5 h-3.5 rounded-full bg-slate-950 border border-slate-500" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#101216] border border-slate-500" />
                 <span className="text-xs font-semibold text-slate-300">Obsidian</span>
               </div>
               <div className="font-mono-code text-2xl font-bold text-white">{counts.black}</div>
@@ -487,8 +487,8 @@ export const OthelloGame: React.FC = () => {
             <div
               className={`p-3.5 rounded-xl border ${
                 turn === 'W' && !gameOver
-                  ? 'bg-slate-800/90 border-emerald-400/60'
-                  : 'bg-slate-950/70 border-slate-800'
+                  ? 'bg-[#1d212b]/95 border-emerald-400/60'
+                  : 'bg-[#101216]/85 border-white/[0.08]'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -504,7 +504,7 @@ export const OthelloGame: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#101216]/80 border border-white/[0.08] text-xs text-slate-400 space-y-1">
             <div className="flex justify-between">
               <span>Legal moves available</span>
               <span className="font-mono-code font-bold text-slate-200">{legalMoves.size}</span>

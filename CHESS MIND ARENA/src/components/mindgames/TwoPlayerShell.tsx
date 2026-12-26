@@ -54,7 +54,7 @@ export const TwoPlayerShell: React.FC<TwoPlayerShellProps> = ({
           {extraControls}
           <button
             onClick={() => setShowRules((r) => !r)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-950 border border-slate-800 text-slate-300 hover:border-amber-500/40 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#101216] border border-white/[0.08] text-slate-300 hover:border-amber-500/40 cursor-pointer"
           >
             <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
             Rules
@@ -62,7 +62,7 @@ export const TwoPlayerShell: React.FC<TwoPlayerShellProps> = ({
           <button
             onClick={onUndo}
             disabled={!canUndo}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#1d212b] hover:bg-[#2a3040] disabled:opacity-40 text-slate-100 cursor-pointer"
           >
             <Undo2 className="w-3.5 h-3.5" />
             Undo

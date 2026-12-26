@@ -252,7 +252,7 @@ export function GuidedTourModal({
           <div
             className={`flex items-start gap-4 rounded-2xl border bg-gradient-to-br p-4 ${step.accent}`}
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-950/60 border border-white/10">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#101216]/80 border border-white/10">
               {renderStepIcon()}
             </div>
             <div className="space-y-1">

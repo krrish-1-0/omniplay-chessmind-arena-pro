@@ -85,7 +85,7 @@ const GravityConnectGame: React.FC<{
       onUndo={undo}
       onReset={reset}
     >
-      <div className="p-3 sm:p-4 rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl">
+      <div className="p-3 sm:p-4 rounded-3xl bg-[#161920] border border-white/[0.11] shadow-2xl">
         <div
           className="grid gap-1.5 sm:gap-2"
           style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
@@ -98,7 +98,7 @@ const GravityConnectGame: React.FC<{
                   key={`${r}-${c}`}
                   onClick={() => dropCol(c)}
                   disabled={state.winner !== null || grid[0][c] !== null}
-                  className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center cursor-pointer hover:border-amber-400/60 transition-all"
+                  className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#101216] border border-white/[0.08] flex items-center justify-center cursor-pointer hover:border-amber-400/60 transition-all"
                   aria-label={`Column ${c + 1} Row ${r + 1}`}
                 >
                   {cell && (
@@ -214,7 +214,7 @@ export const UltimateTTTGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[500px] aspect-square grid grid-cols-3 gap-2.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[500px] aspect-square grid grid-cols-3 gap-2.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {boards.map((sub, bIdx) => {
           const macroResult = macro[bIdx];
           const isTarget =
@@ -232,7 +232,7 @@ export const UltimateTTTGame: React.FC = () => {
                   ? 'bg-sky-500/20 border-sky-400'
                   : isTarget
                   ? 'bg-slate-800/95 border-emerald-400/70 ring-1 ring-emerald-400/40'
-                  : 'bg-slate-950/70 border-slate-800 opacity-65'
+                  : 'bg-[#101216]/85 border-white/[0.08] opacity-65'
               }`}
             >
               {sub.map((cell, cIdx) => (
@@ -240,8 +240,8 @@ export const UltimateTTTGame: React.FC = () => {
                   key={cIdx}
                   onClick={() => playCell(bIdx, cIdx)}
                   disabled={!isTarget || cell !== null}
-                  className={`aspect-square rounded-md bg-slate-950/90 border border-slate-800 flex items-center justify-center font-bold text-xs sm:text-sm ${
-                    isTarget && cell === null ? 'hover:bg-slate-800 cursor-pointer' : 'cursor-default'
+                  className={`aspect-square rounded-md bg-[#101216]/95 border border-white/[0.08] flex items-center justify-center font-bold text-xs sm:text-sm ${
+                    isTarget && cell === null ? 'hover:bg-[#1d212b] cursor-pointer' : 'cursor-default'
                   } ${cell === 1 ? 'text-amber-400' : 'text-sky-400'}`}
                 >
                   {cell === 1 ? 'X' : cell === 2 ? 'O' : ''}
@@ -305,13 +305,13 @@ export const MisereTTTGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[340px] aspect-square grid grid-cols-3 gap-2.5 p-3.5 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[340px] aspect-square grid grid-cols-3 gap-2.5 p-3.5 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {cells.map((cell, idx) => (
           <button
             key={idx}
             onClick={() => playCell(idx)}
             disabled={state.winner !== null || cell !== null}
-            className="rounded-2xl bg-slate-950 border border-slate-800 hover:border-amber-400/50 flex items-center justify-center font-display text-4xl font-extrabold cursor-pointer disabled:cursor-default"
+            className="rounded-2xl bg-[#101216] border border-white/[0.08] hover:border-amber-400/50 flex items-center justify-center font-display text-4xl font-extrabold cursor-pointer disabled:cursor-default"
           >
             <span className={cell === 1 ? 'text-amber-400' : 'text-sky-400'}>
               {cell === 1 ? 'X' : cell === 2 ? 'O' : ''}
@@ -377,7 +377,7 @@ export const NotaktoGame: React.FC = () => {
               className={`p-3 rounded-2xl border grid grid-cols-3 gap-1.5 transition-all ${
                 dead
                   ? 'bg-rose-950/30 border-rose-500/40 opacity-50'
-                  : 'bg-slate-900 border-slate-700'
+                  : 'bg-[#161920] border-white/[0.11]'
               }`}
             >
               {sub.map((hasX, cIdx) => (
@@ -385,7 +385,7 @@ export const NotaktoGame: React.FC = () => {
                   key={cIdx}
                   onClick={() => playCell(bIdx, cIdx)}
                   disabled={dead || hasX || state.winner !== null}
-                  className="aspect-square rounded-lg bg-slate-950 border border-slate-800 hover:border-amber-400/50 flex items-center justify-center font-display text-2xl font-bold text-amber-400 cursor-pointer disabled:cursor-default"
+                  className="aspect-square rounded-lg bg-[#101216] border border-white/[0.08] hover:border-amber-400/50 flex items-center justify-center font-display text-2xl font-bold text-amber-400 cursor-pointer disabled:cursor-default"
                 >
                   {hasX ? 'X' : ''}
                 </button>
@@ -462,7 +462,7 @@ export const OrderAndChaosGame: React.FC = () => {
       winner={state.winner}
       winnerDetail={state.winnerDetail}
       extraControls={
-        <div className="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+        <div className="inline-flex rounded-xl bg-[#101216] p-1 border border-white/[0.08]">
           {(['X', 'O'] as const).map((sym) => (
             <button
               key={sym}
@@ -480,14 +480,14 @@ export const OrderAndChaosGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[420px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-2xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[420px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-2xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => (
             <button
               key={`${r}-${c}`}
               onClick={() => playCell(r, c)}
               disabled={state.winner !== null || cell !== null}
-              className="rounded-lg bg-slate-950 border border-slate-800 hover:border-emerald-400/50 flex items-center justify-center font-display text-xl font-bold cursor-pointer disabled:cursor-default"
+              className="rounded-lg bg-[#101216] border border-white/[0.08] hover:border-emerald-400/50 flex items-center justify-center font-display text-xl font-bold cursor-pointer disabled:cursor-default"
             >
               <span className={cell === 'X' ? 'text-amber-400' : 'text-sky-400'}>
                 {cell ?? ''}
@@ -591,7 +591,7 @@ export const SlideFiveGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[400px] aspect-square grid grid-cols-5 gap-2 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[400px] aspect-square grid grid-cols-5 gap-2 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const border = isBorder(r, c);
@@ -607,8 +607,8 @@ export const SlideFiveGame: React.FC = () => {
                     : isTarget
                     ? 'bg-emerald-500/25 border-emerald-400 animate-pulse cursor-pointer'
                     : border
-                    ? 'bg-slate-950 border-slate-700 hover:border-amber-400/50 cursor-pointer'
-                    : 'bg-slate-950/50 border-slate-800/70 cursor-default'
+                    ? 'bg-[#101216] border-white/[0.11] hover:border-amber-400/50 cursor-pointer'
+                    : 'bg-[#101216]/70 border-slate-800/70 cursor-default'
                 }`}
               >
                 <span className={cell === 1 ? 'text-amber-400' : 'text-sky-400'}>
@@ -847,7 +847,7 @@ export const GobbletGame: React.FC = () => {
       winner={state.winner}
       winnerDetail={state.winnerDetail}
       extraControls={
-        <div className="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 gap-1">
+        <div className="inline-flex rounded-xl bg-[#101216] p-1 border border-white/[0.08] gap-1">
           {([1, 2, 3] as const).map((sz) => (
             <button
               key={sz}
@@ -874,7 +874,7 @@ export const GobbletGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[360px] aspect-square grid grid-cols-3 gap-2.5 p-3.5 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[360px] aspect-square grid grid-cols-3 gap-2.5 p-3.5 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {stacks.map((st, idx) => {
           const top = st[st.length - 1];
           const isSrc = moveFromCell === idx;
@@ -883,8 +883,8 @@ export const GobbletGame: React.FC = () => {
             <button
               key={idx}
               onClick={() => handleCell(idx)}
-              className={`rounded-2xl bg-slate-950 border flex items-center justify-center cursor-pointer transition-all ${
-                isSrc ? 'border-amber-400 ring-2 ring-amber-400/50' : 'border-slate-800 hover:border-slate-600'
+              className={`rounded-2xl bg-[#101216] border flex items-center justify-center cursor-pointer transition-all ${
+                isSrc ? 'border-amber-400 ring-2 ring-amber-400/50' : 'border-white/[0.08] hover:border-white/[0.15]'
               }`}
             >
               {top && (
@@ -989,7 +989,7 @@ export const DotsAndBoxesGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="p-4 sm:p-5 rounded-3xl bg-slate-900 border border-slate-700 shadow-2xl">
+      <div className="p-4 sm:p-5 rounded-3xl bg-[#161920] border border-white/[0.11] shadow-2xl">
         <div className="flex flex-col">
           {Array.from({ length: DB_N + 1 }).map((_, r) => (
             <React.Fragment key={r}>
@@ -1004,7 +1004,7 @@ export const DotsAndBoxesGame: React.FC = () => {
                       className={`w-11 sm:w-14 h-3 mx-0.5 rounded-full transition-colors ${
                         hEdges[r][c]
                           ? 'bg-amber-400 cursor-default'
-                          : 'bg-slate-800 hover:bg-emerald-400/70 cursor-pointer'
+                          : 'bg-[#1d212b] hover:bg-emerald-400/70 cursor-pointer'
                       }`}
                       aria-label={`H edge ${r}-${c}`}
                     />
@@ -1024,7 +1024,7 @@ export const DotsAndBoxesGame: React.FC = () => {
                         className={`w-3 h-11 sm:h-14 my-0.5 rounded-full transition-colors ${
                           vEdges[r][c]
                             ? 'bg-amber-400 cursor-default'
-                            : 'bg-slate-800 hover:bg-emerald-400/70 cursor-pointer'
+                            : 'bg-[#1d212b] hover:bg-emerald-400/70 cursor-pointer'
                         }`}
                         aria-label={`V edge ${r}-${c}`}
                       />
@@ -1047,7 +1047,7 @@ export const DotsAndBoxesGame: React.FC = () => {
                     className={`w-3 h-11 sm:h-14 my-0.5 rounded-full transition-colors ${
                       vEdges[r][DB_N]
                         ? 'bg-amber-400 cursor-default'
-                        : 'bg-slate-800 hover:bg-emerald-400/70 cursor-pointer'
+                        : 'bg-[#1d212b] hover:bg-emerald-400/70 cursor-pointer'
                     }`}
                     aria-label={`V edge ${r}-${DB_N}`}
                   />
@@ -1180,7 +1180,7 @@ export const BridgItGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[420px] aspect-square grid grid-cols-9 grid-rows-9 gap-1 p-3.5 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[420px] aspect-square grid grid-cols-9 grid-rows-9 gap-1 p-3.5 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isRedDot = r % 2 === 1 && c % 2 === 0;
@@ -1214,7 +1214,7 @@ export const BridgItGame: React.FC = () => {
                 key={`${r}-${c}`}
                 onClick={() => playBridge(r, c)}
                 disabled={state.winner !== null || cell !== null}
-                className="flex items-center justify-center rounded-md bg-slate-950/70 hover:bg-slate-800 border border-slate-800/80 cursor-pointer disabled:cursor-default"
+                className="flex items-center justify-center rounded-md bg-[#101216]/85 hover:bg-[#1d212b] border border-white/[0.08] cursor-pointer disabled:cursor-default"
                 aria-label={`Bridge ${r}-${c}`}
               >
                 {cell ? (
@@ -1276,7 +1276,7 @@ export const ChompGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[460px] p-4 rounded-3xl bg-slate-900 border border-slate-700 grid grid-cols-6 gap-2">
+      <div className="w-full max-w-[460px] p-4 rounded-3xl bg-[#161920] border border-white/[0.11] grid grid-cols-6 gap-2">
         {grid.map((row, r) =>
           row.map((alive, c) => {
             const isPoison = r === 0 && c === 0;

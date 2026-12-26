@@ -377,7 +377,7 @@ export default function BattleshipView({ room, state, sessionId, game }: ViewPro
                           key={fi}
                           className={`h-3 w-3 rounded-full ${
                             fb === 'black'
-                              ? 'bg-emerald-400 ring-1 ring-emerald-200 shadow-[0_0_6px_rgba(52,211,153,0.8)]'
+                              ? 'bg-emerald-400 ring-1 ring-emerald-200 shadow-sm'
                               : fb === 'white'
                                 ? 'bg-zinc-100 ring-1 ring-white/60'
                                 : 'bg-zinc-800 border border-white/10'
@@ -688,12 +688,12 @@ export default function BattleshipView({ room, state, sessionId, game }: ViewPro
                       key={`${r}-${c}`}
                       className={`aspect-square flex items-center justify-center rounded-md border transition-all ${
                         val === 3
-                          ? 'bg-rose-500/85 border-rose-300/60 shadow-[0_0_8px_rgba(244,63,94,0.5)]'
+                          ? 'bg-rose-500/85 border-rose-300/60 shadow-sm'
                           : val === 2
                             ? 'bg-zinc-900 border-white/[0.06]'
                             : val === 1
                               ? 'bg-sky-500/45 border-sky-400/50'
-                              : 'bg-slate-900/70 border-white/[0.05]'
+                              : 'bg-[#161920]/85 border-white/[0.05]'
                       }`}
                     >
                       {val === 3 && <span className="text-xs font-black text-white">✕</span>}
@@ -710,7 +710,7 @@ export default function BattleshipView({ room, state, sessionId, game }: ViewPro
         <div
           className={`rounded-2xl border p-4 transition-all ${
             isMyTurn
-              ? 'border-emerald-400/40 bg-[#111115]/95 shadow-[0_0_24px_rgba(16,185,129,0.08)]'
+              ? 'border-emerald-400/40 bg-[#111115]/95 shadow-sm'
               : 'border-white/10 bg-[#111115]/90'
           }`}
         >
@@ -748,14 +748,14 @@ export default function BattleshipView({ room, state, sessionId, game }: ViewPro
                       onClick={() => handleFire(r, c)}
                       className={`aspect-square flex items-center justify-center rounded-md border transition-all ${
                         val === 3
-                          ? 'bg-rose-500 border-rose-300 shadow-[0_0_10px_rgba(244,63,94,0.65)]'
+                          ? 'bg-rose-500 border-rose-300 shadow-sm'
                           : val === 2
                             ? 'bg-zinc-900 border-white/[0.06]'
                             : revealShip
                               ? 'bg-amber-500/35 border-amber-400/50'
                               : isMyTurn
                                 ? 'bg-emerald-950/35 border-emerald-500/20 hover:bg-rose-500/30 hover:border-rose-400/70 hover:scale-105 cursor-crosshair'
-                                : 'bg-slate-900/60 border-white/[0.05] cursor-not-allowed'
+                                : 'bg-[#161920]/80 border-white/[0.05] cursor-not-allowed'
                       }`}
                     >
                       {val === 3 && <span className="text-xs font-black text-white">✕</span>}

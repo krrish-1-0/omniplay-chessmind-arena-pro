@@ -53,11 +53,11 @@ const NimEngine: React.FC<{ gameId: string; title: string; misere: boolean }> = 
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-lg p-5 rounded-3xl bg-slate-900 border border-slate-700 space-y-4">
+      <div className="w-full max-w-lg p-5 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-4">
         {heaps.map((count, hIdx) => (
           <div
             key={hIdx}
-            className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-950/80 border border-slate-800"
+            className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#101216]/90 border border-white/[0.08]"
           >
             <span className="text-xs font-mono-code font-bold text-slate-400 w-16">
               Row {hIdx + 1} ({count})
@@ -133,13 +133,13 @@ export const WythoffGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-lg p-6 rounded-3xl bg-slate-900 border border-slate-700 space-y-5">
+      <div className="w-full max-w-lg p-6 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-5">
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+          <div className="p-4 rounded-2xl bg-[#101216] border border-white/[0.08] text-center">
             <div className="text-xs text-slate-400 uppercase">Pile A</div>
             <div className="font-mono-code text-4xl font-extrabold text-amber-400 my-2">{a}</div>
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+          <div className="p-4 rounded-2xl bg-[#101216] border border-white/[0.08] text-center">
             <div className="text-xs text-slate-400 uppercase">Pile B</div>
             <div className="font-mono-code text-4xl font-extrabold text-sky-400 my-2">{b}</div>
           </div>
@@ -153,7 +153,7 @@ export const WythoffGame: React.FC = () => {
               className={`w-9 h-9 rounded-lg font-mono-code text-xs font-bold border cursor-pointer ${
                 amount === n
                   ? 'bg-amber-500 text-slate-950 border-amber-400'
-                  : 'bg-slate-950 text-slate-300 border-slate-800'
+                  : 'bg-[#101216] text-slate-300 border-white/[0.08]'
               }`}
             >
               {n}
@@ -227,7 +227,7 @@ export const GrundyGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-xl p-5 rounded-3xl bg-slate-900 border border-slate-700 space-y-3">
+      <div className="w-full max-w-xl p-5 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-3">
         {piles.map((size, idx) => {
           const splits: [number, number][] = [];
           for (let a = 1; a < size / 2; a++) {
@@ -236,7 +236,7 @@ export const GrundyGame: React.FC = () => {
           return (
             <div
               key={`${idx}-${size}`}
-              className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3"
+              className="p-3.5 rounded-2xl bg-[#101216] border border-white/[0.08] flex flex-wrap items-center justify-between gap-3"
             >
               <div className="flex items-center gap-2">
                 <span className="px-3 py-1 rounded-lg bg-violet-500/20 border border-violet-400/40 font-mono-code font-bold text-violet-200">
@@ -252,7 +252,7 @@ export const GrundyGame: React.FC = () => {
                     key={`${p1}-${p2}`}
                     onClick={() => splitPile(idx, p1)}
                     disabled={state.winner !== null}
-                    className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-mono-code font-bold text-slate-200 cursor-pointer transition-colors"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#1d212b] hover:bg-amber-500 hover:text-slate-950 text-xs font-mono-code font-bold text-slate-200 cursor-pointer transition-colors"
                   >
                     {p1} + {p2}
                   </button>
@@ -305,7 +305,7 @@ export const KaylesGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-2xl p-6 rounded-3xl bg-slate-900 border border-slate-700 flex flex-wrap items-center justify-center gap-1.5">
+      <div className="w-full max-w-2xl p-6 rounded-3xl bg-[#161920] border border-white/[0.11] flex flex-wrap items-center justify-center gap-1.5">
         {pins.map((standing, i) => (
           <React.Fragment key={i}>
             <button
@@ -314,7 +314,7 @@ export const KaylesGame: React.FC = () => {
               className={`w-9 h-16 rounded-full border flex flex-col items-center justify-center font-mono-code text-xs font-bold transition-all ${
                 standing
                   ? 'bg-gradient-to-b from-slate-100 to-slate-300 border-white text-slate-900 hover:bg-amber-300 cursor-pointer shadow'
-                  : 'bg-slate-950/30 border-slate-800 text-slate-700 opacity-30 cursor-default'
+                  : 'bg-slate-950/30 border-white/[0.08] text-slate-700 opacity-30 cursor-default'
               }`}
               title={`Knock pin #${i + 1}`}
             >
@@ -382,11 +382,11 @@ const TargetAddGame: React.FC<{
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-lg p-6 rounded-3xl bg-slate-900 border border-slate-700 space-y-5 text-center">
+      <div className="w-full max-w-lg p-6 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-5 text-center">
         <div>
           <div className="text-xs uppercase tracking-wider text-slate-400">Shared Total / {target}</div>
           <div className="font-mono-code text-5xl font-extrabold text-amber-400 my-2">{total}</div>
-          <div className="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+          <div className="w-full h-3 rounded-full bg-[#101216] overflow-hidden border border-white/[0.08]">
             <div
               className="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all"
               style={{ width: `${(total / target) * 100}%` }}
@@ -400,7 +400,7 @@ const TargetAddGame: React.FC<{
               key={n}
               onClick={() => addValue(n)}
               disabled={state.winner !== null || total + n > target}
-              className="w-12 h-12 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-30 font-mono-code text-base font-bold text-white cursor-pointer transition-all"
+              className="w-12 h-12 rounded-xl bg-[#101216] border border-white/[0.11] hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-30 font-mono-code text-base font-bold text-white cursor-pointer transition-all"
             >
               +{n}
             </button>
@@ -408,7 +408,7 @@ const TargetAddGame: React.FC<{
         </div>
 
         {log.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 justify-center pt-2 border-t border-slate-800 max-h-28 overflow-y-auto">
+          <div className="flex flex-wrap gap-1.5 justify-center pt-2 border-t border-white/[0.08] max-h-28 overflow-y-auto">
             {log.map((entry, i) => (
               <span
                 key={i}
@@ -472,7 +472,7 @@ export const Sum31Game: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-lg p-6 rounded-3xl bg-slate-900 border border-slate-700 space-y-5 text-center">
+      <div className="w-full max-w-lg p-6 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-5 text-center">
         <div>
           <div className="text-xs uppercase text-slate-400">Running Sum / 31</div>
           <div className="font-mono-code text-5xl font-extrabold text-rose-400 mt-1">{total}</div>
@@ -486,7 +486,7 @@ export const Sum31Game: React.FC = () => {
                 key={val}
                 onClick={() => pickCard(val)}
                 disabled={!legal}
-                className="p-3 rounded-2xl bg-slate-950 border border-slate-700 hover:border-rose-400 hover:-translate-y-0.5 disabled:opacity-30 flex flex-col items-center cursor-pointer transition-all"
+                className="p-3 rounded-2xl bg-[#101216] border border-white/[0.11] hover:border-rose-400 hover:-translate-y-0.5 disabled:opacity-30 flex flex-col items-center cursor-pointer transition-all"
               >
                 <span className="font-display text-2xl font-bold text-white">{val}</span>
                 <span className="text-[10px] font-mono-code text-slate-400 mt-1">{left} left</span>
@@ -540,13 +540,13 @@ export const EuclidGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-md p-6 rounded-3xl bg-slate-900 border border-slate-700 space-y-5 text-center">
+      <div className="w-full max-w-md p-6 rounded-3xl bg-[#161920] border border-white/[0.11] space-y-5 text-center">
         <div className="grid grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-[#101216] border border-white/[0.08]">
             <div className="text-xs text-slate-400">Larger</div>
             <div className="font-mono-code text-4xl font-bold text-violet-300 mt-1">{large}</div>
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+          <div className="p-4 rounded-2xl bg-[#101216] border border-white/[0.08]">
             <div className="text-xs text-slate-400">Smaller</div>
             <div className="font-mono-code text-4xl font-bold text-amber-300 mt-1">{small}</div>
           </div>
@@ -557,7 +557,7 @@ export const EuclidGame: React.FC = () => {
               key={k}
               onClick={() => subtractK(k)}
               disabled={state.winner !== null}
-              className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 hover:border-violet-400 hover:bg-violet-500/20 text-xs font-mono-code font-bold text-white cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#101216] border border-white/[0.11] hover:border-violet-400 hover:bg-violet-500/20 text-xs font-mono-code font-bold text-white cursor-pointer"
             >
               − {k}×{small} (= {large - k * small})
             </button>
@@ -620,7 +620,7 @@ export const CramGame: React.FC = () => {
       winner={state.winner}
       winnerDetail={state.winnerDetail}
       extraControls={
-        <div className="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+        <div className="inline-flex rounded-xl bg-[#101216] p-1 border border-white/[0.08]">
           {(['H', 'V'] as const).map((o) => (
             <button
               key={o}
@@ -638,7 +638,7 @@ export const CramGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[400px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[400px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const r2 = orient === 'V' ? r + 1 : r;
@@ -661,8 +661,8 @@ export const CramGame: React.FC = () => {
                     : cell === 2
                     ? 'bg-sky-500/80 border-sky-300'
                     : legal
-                    ? 'bg-slate-950 border-slate-700 hover:border-emerald-400 hover:bg-emerald-500/20 cursor-pointer'
-                    : 'bg-slate-950/50 border-slate-800/60 cursor-default'
+                    ? 'bg-[#101216] border-white/[0.11] hover:border-emerald-400 hover:bg-emerald-500/20 cursor-pointer'
+                    : 'bg-[#101216]/70 border-slate-800/60 cursor-default'
                 }`}
               />
             );

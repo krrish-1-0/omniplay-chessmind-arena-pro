@@ -634,7 +634,7 @@ export function RoomFrame({
                   value={switchQuery}
                   onChange={(e) => setSwitchQuery(e.target.value)}
                   placeholder="Search all 200 games..."
-                  className="w-full rounded-xl border border-white/10 bg-[#09090B] py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
+                  className="w-full rounded-xl border border-white/10 bg-[#101216] py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
                 />
               </div>
 

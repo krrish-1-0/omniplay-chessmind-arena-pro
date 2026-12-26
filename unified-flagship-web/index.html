@@ -196,6 +196,49 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    /* Pro-level UI/UX polish: focus rings, subtle modal transitions, tactile piece & card feedback */
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .panel {
+      border-radius: 10px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .chess-board-frame {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-board), 0 0 0 1px var(--border-strong);
+    }
+    .chess-sq {
+      transition: background-color 90ms ease;
+    }
+    .chess-sq svg.piece-svg {
+      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), filter 120ms ease;
+    }
+    .chess-sq:hover svg.piece-svg {
+      transform: translateY(-1px) scale(1.03);
+    }
+    .catalog-card:active {
+      transform: translateY(0) scale(0.992);
+    }
+    .btn-ghost:active {
+      transform: scale(0.985);
+    }
+    #promoModal, #cmdModal, #a11yModal, #profileModal {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    #promoModal > div, #cmdModal > div, #a11yModal > div, #profileModal > div {
+      animation: modalPop 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(6px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 640px) {
+      .nav-tab { padding-left: 0.65rem; padding-right: 0.65rem; }
+    }
   </style>
 </head>
 <body class="min-h-screen">

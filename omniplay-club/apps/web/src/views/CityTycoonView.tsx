@@ -235,7 +235,7 @@ export default function CityTycoonView({ room, state, sessionId }: GameViewProps
       {/* 7x7 Perimeter Tabletop Board */}
       <div className="w-full max-w-[740px] flex-1">
         <div
-          className="grid aspect-square w-full gap-1 rounded-2xl border border-white/[0.1] bg-[#0B0D12] p-1.5 shadow-2xl"
+          className="grid aspect-square w-full gap-1 rounded-2xl border border-white/[0.1] bg-[#101216] p-1.5 shadow-2xl"
           style={{
             gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
             gridTemplateRows: 'repeat(7, minmax(0, 1fr))',

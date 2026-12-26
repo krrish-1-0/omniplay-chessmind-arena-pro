@@ -95,7 +95,7 @@ export const IsolaGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[440px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[440px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {b.destroyed.map((row, r) =>
           row.map((dead, c) => {
             const isP1 = b.p1[0] === r && b.p1[1] === c;
@@ -114,8 +114,8 @@ export const IsolaGame: React.FC = () => {
                     : isMove
                     ? 'bg-emerald-500/20 border-emerald-400 cursor-pointer'
                     : canShatter
-                    ? 'bg-slate-950 border-slate-800 hover:border-rose-400 hover:bg-rose-500/15 cursor-pointer'
-                    : 'bg-slate-950 border-slate-800 cursor-default'
+                    ? 'bg-[#101216] border-white/[0.08] hover:border-rose-400 hover:bg-rose-500/15 cursor-pointer'
+                    : 'bg-[#101216] border-white/[0.08] cursor-default'
                 }`}
               >
                 {isP1 && <span className="w-7 h-7 rounded-full bg-amber-400 border-2 border-white shadow" />}
@@ -248,7 +248,7 @@ export const AmazonsGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[440px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[440px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isSel = activeOrigin?.[0] === r && activeOrigin?.[1] === c;
@@ -266,7 +266,7 @@ export const AmazonsGame: React.FC = () => {
                     ? phase === 'shoot'
                       ? 'bg-rose-500/20 border-rose-400'
                       : 'bg-emerald-500/20 border-emerald-400'
-                    : 'bg-slate-950 border-slate-800 hover:border-slate-600'
+                    : 'bg-[#101216] border-white/[0.08] hover:border-white/[0.15]'
                 }`}
               >
                 {cell === 1 && <span className="w-8 h-8 rounded-full bg-amber-400 border-2 border-white shadow" />}
@@ -349,7 +349,7 @@ export const TronGame: React.FC = () => {
       onReset={reset}
     >
       <div
-        className="w-full max-w-[460px] aspect-square grid gap-1 p-3 rounded-3xl bg-slate-900 border border-slate-700"
+        className="w-full max-w-[460px] aspect-square grid gap-1 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]"
         style={{ gridTemplateColumns: 'repeat(11, minmax(0, 1fr))' }}
       >
         {b.grid.map((row, r) =>
@@ -364,16 +364,16 @@ export const TronGame: React.FC = () => {
                 disabled={!isLegal}
                 className={`rounded-md border flex items-center justify-center transition-all ${
                   isHead1
-                    ? 'bg-amber-400 border-white shadow-[0_0_12px_rgba(251,191,36,0.8)]'
+                    ? 'bg-amber-400 border-white shadow-sm'
                     : isHead2
-                    ? 'bg-sky-400 border-white shadow-[0_0_12px_rgba(56,189,248,0.8)]'
+                    ? 'bg-sky-400 border-white shadow-sm'
                     : cell === 1
                     ? 'bg-amber-600/60 border-amber-500/40'
                     : cell === 2
                     ? 'bg-sky-600/60 border-sky-500/40'
                     : isLegal
                     ? 'bg-emerald-500/25 border-emerald-400 cursor-pointer hover:bg-emerald-500/40'
-                    : 'bg-slate-950 border-slate-800/70'
+                    : 'bg-[#101216] border-slate-800/70'
                 }`}
               />
             );
@@ -441,7 +441,7 @@ const NeighborRuleGrid: React.FC<{
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[380px] aspect-square grid grid-cols-5 gap-2 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[380px] aspect-square grid grid-cols-5 gap-2 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const legal = state.winner === null && isCellLegal(grid, r, c, state.turn);
@@ -456,7 +456,7 @@ const NeighborRuleGrid: React.FC<{
                     : cell === 2
                     ? 'bg-violet-500 border-violet-300'
                     : legal
-                    ? 'bg-slate-950 border-slate-700 hover:border-emerald-400 hover:bg-emerald-500/15 cursor-pointer'
+                    ? 'bg-[#101216] border-white/[0.11] hover:border-emerald-400 hover:bg-emerald-500/15 cursor-pointer'
                     : 'bg-slate-950/35 border-slate-900 opacity-35 cursor-not-allowed'
                 }`}
               />
@@ -532,7 +532,7 @@ export const DomineeringGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[400px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[400px] aspect-square grid grid-cols-6 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const r2 = state.turn === 1 ? r + 1 : r;
@@ -554,7 +554,7 @@ export const DomineeringGame: React.FC = () => {
                     : cell === 2
                     ? 'bg-sky-500/80 border-sky-300'
                     : legal
-                    ? 'bg-slate-950 border-slate-700 hover:border-amber-400 cursor-pointer'
+                    ? 'bg-[#101216] border-white/[0.11] hover:border-amber-400 cursor-pointer'
                     : 'bg-slate-950/40 border-slate-800/60 cursor-default'
                 }`}
               />
@@ -686,7 +686,7 @@ export const AtaxxGame: React.FC = () => {
         reset();
       }}
     >
-      <div className="w-full max-w-[440px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[440px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {grid.map((row, r) =>
           row.map((cell, c) => {
             const isSel = selected?.[0] === r && selected?.[1] === c;
@@ -700,7 +700,7 @@ export const AtaxxGame: React.FC = () => {
                     ? 'bg-amber-500/20 border-amber-400'
                     : isTarget
                     ? 'bg-emerald-500/20 border-emerald-400'
-                    : 'bg-slate-950 border-slate-800 hover:border-slate-600'
+                    : 'bg-[#101216] border-white/[0.08] hover:border-white/[0.15]'
                 }`}
               >
                 {cell && (
@@ -777,7 +777,7 @@ export const PathSnakeGame: React.FC = () => {
       onUndo={undo}
       onReset={reset}
     >
-      <div className="w-full max-w-[420px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-slate-900 border border-slate-700">
+      <div className="w-full max-w-[420px] aspect-square grid grid-cols-7 gap-1.5 p-3 rounded-3xl bg-[#161920] border border-white/[0.11]">
         {b.visited.map((row, r) =>
           row.map((vis, c) => {
             const isHead = b.head[0] === r && b.head[1] === c;
@@ -789,15 +789,15 @@ export const PathSnakeGame: React.FC = () => {
                 disabled={!isLegal}
                 className={`rounded-xl border flex items-center justify-center transition-all ${
                   isHead
-                    ? 'bg-amber-400 border-white shadow-[0_0_16px_rgba(251,191,36,0.75)]'
+                    ? 'bg-amber-400 border-white shadow-sm'
                     : vis
                     ? 'bg-amber-600/45 border-amber-500/40'
                     : isLegal
                     ? 'bg-emerald-500/25 border-emerald-400 cursor-pointer hover:bg-emerald-500/40'
-                    : 'bg-slate-950 border-slate-800'
+                    : 'bg-[#101216] border-white/[0.08]'
                 }`}
               >
-                {isHead && <span className="w-3 h-3 rounded-full bg-slate-950" />}
+                {isHead && <span className="w-3 h-3 rounded-full bg-[#101216]" />}
               </button>
             );
           })

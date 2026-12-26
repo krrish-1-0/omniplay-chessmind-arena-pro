@@ -154,7 +154,7 @@ export function TouchGesturePad({
             setIsCollapsed(false);
           }}
           aria-label="Expand touch controls"
-          className="group flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/80 px-3.5 py-2 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition-all hover:border-indigo-400/50 hover:bg-slate-900 active:scale-95"
+          className="group flex items-center gap-2 rounded-full border border-white/15 bg-[#101216]/90 px-3.5 py-2 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition-all hover:border-indigo-400/50 hover:bg-[#161920] active:scale-95"
         >
           <Gamepad2 className="h-4 w-4 text-indigo-400 transition-transform group-hover:scale-110" />
           <span>Touch Pad</span>
@@ -167,7 +167,7 @@ export function TouchGesturePad({
   const dpadBtnClass = (dir: DirectionKey) =>
     `flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-75 select-none touch-manipulation ${
       activeDir === dir
-        ? 'scale-90 border-indigo-400 bg-indigo-500/40 text-white shadow-[0_0_16px_rgba(99,102,241,0.55)]'
+        ? 'scale-90 border-indigo-400 bg-indigo-500/40 text-white shadow-sm'
         : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 active:scale-90'
     }`;
 
@@ -252,7 +252,7 @@ export function TouchGesturePad({
             aria-label="Swipe gesture pad"
             className={`relative flex h-28 flex-1 touch-none select-none flex-col items-center justify-center rounded-xl border transition-all ${
               swipeFeedback
-                ? 'border-cyan-400/70 bg-cyan-500/15 shadow-[0_0_20px_rgba(34,211,238,0.25)]'
+                ? 'border-cyan-400/70 bg-cyan-500/15 shadow-sm'
                 : 'border-dashed border-white/15 bg-white/[0.04]'
             }`}
           >
@@ -274,7 +274,7 @@ export function TouchGesturePad({
             onPointerDown={emitAction}
             className={`relative flex h-20 w-20 shrink-0 touch-manipulation select-none flex-col items-center justify-center rounded-full border-2 font-bold transition-all duration-100 ${
               actionPulse
-                ? 'scale-90 border-emerald-300 bg-emerald-500/40 text-white shadow-[0_0_24px_rgba(16,185,129,0.65)]'
+                ? 'scale-90 border-emerald-300 bg-emerald-500/40 text-white shadow-sm'
                 : 'border-indigo-400/50 bg-indigo-500/25 text-indigo-100 shadow-lg hover:bg-indigo-500/35 active:scale-90'
             }`}
           >
