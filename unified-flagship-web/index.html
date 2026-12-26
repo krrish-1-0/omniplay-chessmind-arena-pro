@@ -1174,9 +1174,13 @@ docker compose up --build` }
       let flipped = false, mode = 'ai', difficulty = 2, boardTheme = 'walnut', showEval = true;
       let timeControl = 300, increment = 2, clocks = { w: 300, b: 300 }, gameOverMsg = '', hintMove = null, puzzleIdx = 0;
 
+      let lastClockTickMs = Date.now();
       const clockTimer = setInterval(() => {
+        const now = Date.now();
+        const dt = Math.min(2, Math.max(0, (now - lastClockTickMs) / 1000));
+        lastClockTickMs = now;
         if (gameOverMsg || timeControl === 0 || history.length === 0 || mode === 'puzzle') return;
-        clocks[state.turn] = Math.max(0, clocks[state.turn] - 0.1);
+        clocks[state.turn] = Math.max(0, clocks[state.turn] - dt);
         updateClockUI();
         if (clocks[state.turn] <= 0) { gameOverMsg = `${state.turn === 'w' ? 'Black' : 'White'} wins on time`; renderAll(); }
       }, 100);
