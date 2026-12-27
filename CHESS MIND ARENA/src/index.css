@@ -82,3 +82,34 @@
 .animate-disc-pop {
   animation: discPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+/* === OmniPlay x ChessMind — Non-Breaking Polish Layer === */
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { background-image: radial-gradient(55% 38% at 50% 0%, var(--accent-soft, rgba(217, 155, 67, 0.14)), transparent 72%); }
+::selection { background: var(--accent-soft, rgba(217, 155, 67, 0.24)); color: var(--ink, #eef0f4); }
+h1, h2, h3 { text-wrap: balance; }
+.chess-sq, .catalog-card, .btn-ghost, .nav-tab, button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.catalog-card {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 180ms ease;
+}
+.catalog-card:hover { border-color: var(--border-strong, rgba(255, 255, 255, 0.14)); box-shadow: var(--shadow-card-hover); }
+.chess-sq:focus-visible, .catalog-card:focus-visible, .btn-ghost:focus-visible, .nav-tab:focus-visible {
+  outline: 2px solid var(--accent, #d99b43);
+  outline-offset: 2px;
+}
+.font-mono, [class*="clock"], [class*="timer"], [class*="rating"] { font-variant-numeric: tabular-nums; }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong, rgba(255, 255, 255, 0.14)) transparent; }
+@media (max-width: 640px) {
+  .btn-ghost, .nav-tab { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .chess-sq svg.piece-svg, .catalog-card, .btn-ghost,
+  #promoModal > div, #cmdModal > div, #a11yModal > div, #profileModal > div {
+    animation: none !important; transition-duration: 0.01ms !important; transform: none !important;
+  }
+}
