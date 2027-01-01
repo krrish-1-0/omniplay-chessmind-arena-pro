@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OmniPlay × ChessMind — Tabletop &amp; Strategy Club</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -239,6 +239,9 @@
     @media (max-width: 640px) {
       .nav-tab { padding-left: 0.65rem; padding-right: 0.65rem; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -261,6 +264,7 @@
 
       <!-- Utility Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <a href="https://my-website-profiles.vercel.app" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg btn-ghost text-xs ink-muted" title="Return to Profiles Hub" aria-label="Return to Profiles Hub">&larr; <span class="hidden sm:inline">Hub</span></a>
         <button id="openCmdBtn" class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg btn-ghost text-xs ink-muted" title="Quick Search (Ctrl+K)">
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
           <span>Search</span>
