@@ -1,14 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OmniPlay × ChessMind — Tabletop &amp; Strategy Club</title>
+  <title>OmniPlay × ChessMind — Tournament Tabletop &amp; Strategy Club</title>
+  <meta name="description" content="OmniPlay × ChessMind — Grandmaster chess arena, tactical tabletop club, and strategy suite with tournament boards, AI opponents, and keyboard-accessible play." />
+  <meta name="theme-color" content="#0d1210" />
+  <link rel="canonical" href="https://omniplay-chessmind-arena-pro.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OmniPlay × ChessMind — Tournament Tabletop &amp; Strategy Club" />
+  <meta property="og:description" content="Play chess and classic strategy games in a distraction-free tournament forest-sage arena." />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OmniPlay × ChessMind Arena","applicationCategory":"GameApplication","operatingSystem":"Any"}</script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <script>
     tailwind.config = {
       theme: {
@@ -242,9 +250,65 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+    /* === 2027 Studio Redesign: Grandmaster Tournament Forest-Sage & Walnut Brass === */
+    :root {
+      --bg-page: #0d1210;
+      --bg-panel: #131a17;
+      --bg-panel-glass: rgba(19, 26, 23, 0.9);
+      --bg-subtle: #18211d;
+      --bg-hover: #1f2b25;
+      --border: rgba(238, 238, 210, 0.1);
+      --border-strong: rgba(238, 238, 210, 0.2);
+      --ink: #f2f4ef;
+      --ink-muted: #9eb0a5;
+      --ink-faint: #7b8e83;
+      --accent: #d4a039;
+      --accent-hover: #e3b24c;
+      --accent-soft: rgba(212, 160, 57, 0.15);
+      --accent-ink: #0d1210;
+      --good: #4ade80;
+      --good-soft: rgba(74, 222, 128, 0.14);
+      --sq-light: #eeeed2;
+      --sq-dark: #769656;
+      --sq-last: rgba(246, 246, 105, 0.55);
+    }
+    body.light-mode {
+      --bg-page: #f6f5f0;
+      --bg-panel: #ffffff;
+      --bg-panel-glass: rgba(255, 255, 255, 0.92);
+      --bg-subtle: #eeece4;
+      --bg-hover: #e5e2d7;
+      --border: rgba(27, 67, 50, 0.12);
+      --border-strong: rgba(27, 67, 50, 0.24);
+      --ink: #12211a;
+      --ink-muted: #43574d;
+      --ink-faint: #596e63;
+      --accent: #1b4332;
+      --accent-hover: #2d6a4f;
+      --accent-soft: rgba(27, 67, 50, 0.1);
+      --accent-ink: #ffffff;
+      --sq-light: #eeeed2;
+      --sq-dark: #769656;
+    }
+    h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    .clock, .eval-score, .move-list, .tabular-nums { font-variant-numeric: tabular-nums lining-nums; }
+    .skip-link {
+      position: fixed; top: -100px; left: 1rem; z-index: 100;
+      padding: 0.625rem 1rem; border-radius: 0.5rem;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 700; font-size: 0.875rem; text-decoration: none;
+      transition: top 150ms ease;
+    }
+    .skip-link:focus { top: 0.75rem; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent) !important; outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen"><a href="#main-arena" class="skip-link">Skip to game arena</a>
   <!-- TOP HEADER BAR (Lichess-Inspired Frictionless Chrome) -->
   <header class="zen-hide sticky top-0 z-40 h-14 topbar-glass">
     <div class="max-w-[1400px] mx-auto px-3 sm:px-5 h-full flex items-center justify-between gap-3">
@@ -287,7 +351,7 @@
   </header>
 
   <!-- MAIN WORKSPACE -->
-  <main class="max-w-[1400px] mx-auto px-3 sm:px-5 py-4 sm:py-5">
+  <main id="main-arena" class="max-w-[1400px] mx-auto px-3 sm:px-5 py-4 sm:py-5">
 
     <!-- ==================== VIEW 1: PLAY ARENA (DEFAULT PLAY-FIRST WORKSPACE) ==================== -->
     <section id="view-arena" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
