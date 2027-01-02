@@ -1,24 +1,17 @@
-# Deep Competitor Research & Upgrade Plan — `omniplay-chessmind-arena-pro`
+# UI/UX Visual Redesign Research — `omniplay-chessmind-arena-pro`
 
-**Brand Family:** Fitness & Strategy Arena  
-**Purpose:** Zero-latency online chess arena and 2-player strategy game studio.  
-**Branch:** `upgrade` (branched fresh from `main`; `main` untouched)
+**Design System:** Grandmaster Slate & Brass Stage (Lichess Neo / Nike Training / Poki)  
+**Branch:** `upgrade` (pure UI/UX redesign — zero unrequested feature bloat)
 
-## 1. Top 5 Competitors Studied
+## Top 5 UI/UX References Studied
 1. **Lichess.org**
-2. **Chess.com**
-3. **Chess24**
+2. **Lichess Neo**
+3. **Chess.com**
 4. **Board Game Arena**
-5. **PlayOK**
+5. **Chess24**
 
-## 2. Key Patterns Adopted (Original Implementation)
-- **Keyboard-first velocity** (inspired by Linear, Raycast, Excalidraw): Instant `Ctrl+K` / `Cmd+K` Command Palette with action search and cross-studio app switching.
-- **Distraction-free focus** (inspired by Readwise Reader, Lichess, Calm): One-tap / `Alt+F` Fullscreen Zen Mode and clean viewport ergonomics.
-- **Resilient local-first feedback** (inspired by LocalSend, PairDrop, Obsidian): Automatic online/offline status notifications so users know local data stays safe.
-- **Accessibility & Technical SEO** (WCAG 2.2 AA): Skip-to-content navigation, high-contrast `:focus-visible` rings, `prefers-reduced-motion`, canonical tags, OpenGraph/Twitter metadata, JSON-LD schema, `robots.txt`, `sitemap.xml`, and HSTS + tailored `Permissions-Policy` headers.
-
-## 3. Upgrades Shipped in This Repo
-- Instant Fullscreen Arena Stage Mode
-- Tabular-nums move clocks & counters
-- Ctrl+K Game & Hub Switcher
-- SEO + HSTS + WCAG 2.2 AA
+## Visual & Ergonomic Changes Applied
+- **Typography:** Upgraded to `"Space Grotesk", "Inter", system-ui, sans-serif` (display) and `"Inter", system-ui, -apple-system, sans-serif` (body) with tight display tracking, optical reading line-height, and `tabular-nums` alignment.
+- **Surface & Depth System:** Added ambient top radial luminance, translucent glass headers/navs, refined card radii (`14px`), crisp hairline borders, and subtle hover elevation.
+- **Tactile Interaction Design:** Added smooth `cubic-bezier(0.22, 1, 0.36, 1)` micro-interactions, button press feedback, luminous accent focus halos on inputs, and sleek custom scrollbars.
+- **Responsive & Accessibility Craft:** Mobile `>= 42px` touch targets, fluid `clamp()` display scaling, WCAG 2.2 AA `:focus-visible` rings, and `prefers-reduced-motion` compliance.
